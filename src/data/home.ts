@@ -59,6 +59,9 @@ export interface CnsBiologyData {
   headingSub: string;
   lead: string;
   body: string;
+  image: string;
+  video: string;
+  areasLabel: string;
   disclaimer: string;
   questions: CnsQuestion[];
 }
@@ -174,11 +177,14 @@ export const howWeWorkData: HowWeWorkData = {
 };
 
 export const cnsBiologyData: CnsBiologyData = {
-  eyebrow: "Research area",
+  eyebrow: "Research area / 01",
   headingMain: "CNS & GENETICALLY",
   headingSub: "driven biology",
   lead: "Neurological and genetically driven disease biology is one of the areas we study. Our interest is in the molecular organization underneath it.",
   body: "Conditions with a genetic basis are, at some level, questions about sequence and about what the molecular machinery does with it. That is the level at which we work, and it is why this biology sits close to our RNA and oligonucleotide research rather than apart from it.",
+  image: "/research-area.png",
+  video: "/research-area-vdo.webp",
+  areasLabel: "Primary area of research",
   disclaimer:
     "This is early-stage research. We are not describing a clinical programme, a candidate, a molecular target or a route into any tissue, and nothing on this page should be read as a claim about treating a neurological condition.",
   questions: [

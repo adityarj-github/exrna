@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { cnsBiologyData } from "@/data";
 import styles from "./CnsBiology.module.css";
 
 export function CnsBiology() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -50,36 +52,66 @@ export function CnsBiology() {
       data-in-view={isInView}
       aria-labelledby="cns-biology-heading"
     >
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>{cnsBiologyData.eyebrow}</p>
-        <h2 id="cns-biology-heading" className={styles.heading}>
-          <span className={styles.headingMain}>
-            {cnsBiologyData.headingMain}
-          </span>
-          <span className={styles.headingSub}>
-            {cnsBiologyData.headingSub}
-          </span>
-        </h2>
+      <div className={styles.splitGrid}>
+        <div className={styles.infoCol}>
+          <div className={styles.infoTop}>
+            <p className={styles.eyebrow}>{cnsBiologyData.eyebrow}</p>
+            <h2 id="cns-biology-heading" className={styles.heading}>
+              <span className={styles.headingMain}>
+                {cnsBiologyData.headingMain}
+              </span>
+              <span className={styles.headingSub}>
+                {cnsBiologyData.headingSub}
+              </span>
+            </h2>
+          </div>
+          <p className={styles.lead}>{cnsBiologyData.lead}</p>
+          <p className={styles.body}>{cnsBiologyData.body}</p>
+        </div>
+
+        <div className={styles.mediaCol}>
+          <div className={styles.imageFrame}>
+            <Image
+              src={cnsBiologyData.image}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 899px) 100vw, 44vw"
+              className={`${styles.mediaAsset} ${isVideoLoaded ? styles.placeholderHidden : ""
+                }`}
+            />
+            <Image
+              src={cnsBiologyData.video}
+              alt="CNS and genetically driven biology molecular visualization"
+              fill
+              unoptimized
+              sizes="(max-width: 899px) 100vw, 44vw"
+              onLoad={() => setIsVideoLoaded(true)}
+              className={`${styles.mediaAsset} ${styles.videoAsset} ${isVideoLoaded ? styles.videoLoaded : ""
+                }`}
+            />
+          </div>
+        </div>
       </div>
 
-      <div className={styles.fullWidthBlock}>
-        <p className={styles.lead}>{cnsBiologyData.lead}</p>
-        <p className={styles.body}>{cnsBiologyData.body}</p>
-        <p className={styles.disclaimer}>{cnsBiologyData.disclaimer}</p>
+      <div className={styles.areasBlock}>
+        <h3 className={styles.areasLabel}>{cnsBiologyData.areasLabel}</h3>
+
+        <ol className={styles.questionsList}>
+          {cnsBiologyData.questions.map((question, index) => (
+            <li
+              key={question.number}
+              className={styles.questionItem}
+              style={{ "--item-index": index } as CSSProperties}
+            >
+              <span className={styles.questionNumber}>{question.number}</span>
+              <p className={styles.questionText}>{question.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol className={styles.questionsList}>
-        {cnsBiologyData.questions.map((question, index) => (
-          <li
-            key={question.number}
-            className={styles.questionItem}
-            style={{ "--item-index": index } as CSSProperties}
-          >
-            <span className={styles.questionNumber}>{question.number}</span>
-            <p className={styles.questionText}>{question.text}</p>
-          </li>
-        ))}
-      </ol>
+      <p className={styles.disclaimer}>{cnsBiologyData.disclaimer}</p>
     </section>
   );
 }
