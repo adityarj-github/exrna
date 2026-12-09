@@ -138,9 +138,12 @@ export function mountMicrobialCube(svg: SVGSVGElement, options: MicrobialCubeOpt
   const frontEdges = edges.map(() => el('path',front,{stroke:cage,'stroke-width':1.25}));
   const vertices = corners.map(() => el('circle',front,{fill:cage,stroke:'none',r:2.4}));
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reduced=media.matches, visible=true, disposed=false, frame=0,last=0,elapsed=0;
+  let reduced=media.matches, visible=true, disposed=false, frame=0,timeout=0,last=0,elapsed=0;
   let yaw=0.64,pitch=-0.39, targetYaw=yaw,targetPitch=pitch;
   let cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+  const FRAME_INTERVAL = 1000 / 30;
+  let scrolling = false;
+  let scrollTimer: number | null = null;
   let pointer: {x:number;y:number}|null=null;
   let drag: {id:number;x:number;y:number}|null=null;
   const oldCursor=svg.style.cursor;
@@ -189,9 +192,10 @@ export function mountMicrobialCube(svg: SVGSVGElement, options: MicrobialCubeOpt
     }
 
   }
-  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
-  function start(){if(!frame&&!disposed&&visible&&!reduced){last=0;frame=requestAnimationFrame(tick);}}
-  function tick(now:number){frame=0;if(disposed||!visible||reduced)return;const dt=last?clamp((now-last)/1000,0,.035):1/60;last=now;elapsed+=dt;if(autoRotate&&!drag)targetYaw+=dt*speed;const easing=1-Math.exp(-12*dt);yaw+=(targetYaw-yaw)*easing;pitch+=(targetPitch-pitch)*easing;render(dt);frame=requestAnimationFrame(tick);}
+  function stop(){if(frame)cancelAnimationFrame(frame);if(timeout)window.clearTimeout(timeout);frame=0;timeout=0;last=0;}
+  function start(){if(!frame&&!timeout&&!disposed&&visible&&!reduced&&!scrolling){last=0;frame=requestAnimationFrame(tick);}}
+  function handleScroll(){scrolling=true;stop();if(scrollTimer!==null)window.clearTimeout(scrollTimer);scrollTimer=window.setTimeout(()=>{scrolling=false;scrollTimer=null;start();},180);}
+  function tick(now:number){frame=0;if(disposed||!visible||reduced)return;if(scrolling)return;if(last&&now-last<FRAME_INTERVAL){timeout=window.setTimeout(()=>{timeout=0;frame=requestAnimationFrame(tick);},FRAME_INTERVAL-(now-last));return;}const dt=last?clamp((now-last)/1000,0,.035):1/60;last=now;elapsed+=dt;if(autoRotate&&!drag)targetYaw+=dt*speed;const easing=1-Math.exp(-12*dt);yaw+=(targetYaw-yaw)*easing;pitch+=(targetPitch-pitch)*easing;render(dt);frame=requestAnimationFrame(tick);}
   function position(e:PointerEvent){const matrix=svg.getScreenCTM();return matrix?new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()):null;}
   function move(e:PointerEvent){
     if(drag&&e.pointerId===drag.id){const scale=svg.getBoundingClientRect().width/W;targetYaw+=(e.clientX-drag.x)/Math.max(.2,scale)*.009;targetPitch=clamp(targetPitch+(e.clientY-drag.y)/Math.max(.2,scale)*.009,-1.25,1.25);drag.x=e.clientX;drag.y=e.clientY;pointer=null;if(reduced){yaw=targetYaw;pitch=targetPitch;render(0);}return;}
@@ -203,7 +207,8 @@ export function mountMicrobialCube(svg: SVGSVGElement, options: MicrobialCubeOpt
   function motionChange(){reduced=media.matches;pointer=null;if(reduced){stop();render(0);}else start();}
   const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else{leave();stop();}}):null;
   observer?.observe(svg);
+  window.addEventListener("scroll",handleScroll,{passive:true});
   svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('lostpointercapture',up);svg.addEventListener('pointerleave',leave);media.addEventListener('change',motionChange);
   render(0);start();
-  return ()=>{disposed=true;stop();observer?.disconnect();svg.removeEventListener('pointerdown',down);svg.removeEventListener('pointermove',move);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);svg.removeEventListener('lostpointercapture',up);svg.removeEventListener('pointerleave',leave);media.removeEventListener('change',motionChange);if(drag&&svg.hasPointerCapture(drag.id))svg.releasePointerCapture(drag.id);svg.style.cursor=oldCursor;root.remove();};
+  return ()=>{disposed=true;stop();observer?.disconnect();window.removeEventListener("scroll",handleScroll);if(scrollTimer!==null)window.clearTimeout(scrollTimer);svg.removeEventListener('pointerdown',down);svg.removeEventListener('pointermove',move);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);svg.removeEventListener('lostpointercapture',up);svg.removeEventListener('pointerleave',leave);media.removeEventListener('change',motionChange);if(drag&&svg.hasPointerCapture(drag.id))svg.releasePointerCapture(drag.id);svg.style.cursor=oldCursor;root.remove();};
 }

@@ -148,19 +148,15 @@
 .cardBgImage {
   object-fit: cover;
   object-position: center;
-  filter: blur(4px);
-  transform: scale(1.08);
 }
 
 .cardBgOverlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(8, 26, 43, 0.241) 0%,
-      rgba(8, 26, 43, 0.179) 45%,
-      rgba(8, 26, 43, 0.429) 100%);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+      rgba(8, 26, 43, 0.48) 0%,
+      rgba(8, 26, 43, 0.56) 48%,
+      rgba(8, 26, 43, 0.82) 100%);
 }
 
 .cardContent {
@@ -218,6 +214,18 @@
 
 .cubeSvg {
   display: block;
+}
+
+.cubePlaceholder {
+  display: block;
+  width: 72%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(129, 181, 208, 0.72);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .cardBody {

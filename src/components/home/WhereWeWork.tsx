@@ -1,33 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { whereWeWorkData } from "@/data";
-import InteractiveCnsCube from "./cubes/InteractiveCnsCube";
-import InteractiveDnaCube from "./cubes/InteractiveDnaCube";
-import InteractiveMicrobialCube from "./cubes/InteractiveMicrobialCube";
 import styles from "./WhereWeWork.module.css";
+
+// Keep the expensive SVG animation code out of the initial page bundle.
+const cubes = [
+  dynamic(() => import("./cubes/InteractiveDnaCube"), { ssr: false }),
+  dynamic(() => import("./cubes/InteractiveCnsCube"), { ssr: false }),
+  dynamic(() => import("./cubes/InteractiveMicrobialCube"), { ssr: false }),
+];
 
 const cubeProps = {
   theme: "dark" as const,
   color: "#48D7CC",
   accent: "#E5ECEE",
   cubeColor: "#81b5d0",
-  style: {
-    width: "88%",
-    height: "88%",
-  },
+  style: { width: "88%", height: "88%" },
 };
 
-function renderCube(index: number) {
-  if (index === 0) {
-    return <InteractiveDnaCube {...cubeProps} className={styles.cubeSvg} />;
-  }
-  if (index === 1) {
-    return <InteractiveCnsCube {...cubeProps} className={styles.cubeSvg} />;
-  }
-  return <InteractiveMicrobialCube {...cubeProps} className={styles.cubeSvg} />;
+function CubePlaceholder() {
+  return (
+    <svg className={styles.cubePlaceholder} viewBox="0 0 160 150" aria-hidden="true">
+      <path d="m80 12 58 32v64l-58 32-58-32V44zM22 44l58 33 58-33M80 77v63" />
+      <path d="m51 60 29-16 29 16v32l-29 16-29-16z" />
+    </svg>
+  );
 }
 
 export function WhereWeWork() {
@@ -38,33 +39,18 @@ export function WhereWeWork() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
     }
 
-    const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -8% 0px",
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsInView(true);
+        observer.disconnect();
       }
-    );
+    }, { rootMargin: "160px 0px", threshold: 0.01 });
 
     observer.observe(section);
     return () => observer.disconnect();
@@ -86,51 +72,55 @@ export function WhereWeWork() {
         </div>
 
         <div className={styles.headerRight}>
-          <p className={styles.headerDescription}>
-            {whereWeWorkData.description}
-          </p>
+          <p className={styles.headerDescription}>{whereWeWorkData.description}</p>
           <Link href={whereWeWorkData.cta.href} className={styles.readMoreLink}>
             <span>{whereWeWorkData.cta.label}</span>
-            <span aria-hidden="true" className={styles.readMoreArrow}>
-              →
-            </span>
+            <span aria-hidden="true" className={styles.readMoreArrow}>→</span>
           </Link>
         </div>
       </div>
 
       <div className={styles.cardsViewport}>
         <div className={styles.cardsTrack}>
-          {whereWeWorkData.cards.map((card, index) => (
-            <article
-              key={card.number}
-              className={styles.card}
-              style={{ "--card-index": index } as CSSProperties}
-            >
-              <Image
-                src={card.image}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="(max-width: 899px) 78vw, 33vw"
-                className={styles.cardBgImage}
-              />
-              <div className={styles.cardBgOverlay} aria-hidden="true" />
+          {whereWeWorkData.cards.map((card, index) => {
+            const Cube = cubes[index] ?? cubes[0];
 
-              <div className={styles.cardContent}>
-                <div className={styles.cardMeta}>
-                  <span className={styles.cardNumber}>{card.number}</span>
-                  <span className={styles.cardLabel}>{card.label}</span>
+            return (
+              <article
+                key={card.number}
+                className={styles.card}
+                style={{ "--card-index": index } as CSSProperties}
+              >
+                <Image
+                  src={card.image}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority={false}
+                  loading="lazy"
+                  sizes="(max-width: 899px) 78vw, 33vw"
+                  className={styles.cardBgImage}
+                />
+                <div className={styles.cardBgOverlay} aria-hidden="true" />
+
+                <div className={styles.cardContent}>
+                  <div className={styles.cardMeta}>
+                    <span className={styles.cardNumber}>{card.number}</span>
+                    <span className={styles.cardLabel}>{card.label}</span>
+                  </div>
+
+                  <div className={styles.thumbnail}>
+                    {isInView ? <Cube {...cubeProps} className={styles.cubeSvg} /> : <CubePlaceholder />}
+                  </div>
+
+                  <div className={styles.cardBody}>
+                    <h3 className={styles.cardTitle}>{card.title}</h3>
+                    <p className={styles.cardDescription}>{card.description}</p>
+                  </div>
                 </div>
-
-                <div className={styles.thumbnail}>{renderCube(index)}</div>
-
-                <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>{card.title}</h3>
-                  <p className={styles.cardDescription}>{card.description}</p>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
