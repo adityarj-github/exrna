@@ -68,6 +68,23 @@ export function CnsBiology() {
 
           </div>
           <p className={styles.body}>{cnsBiologyData.body}</p>
+          <div className={styles.areasBlock}>
+            <h3 className={styles.areasLabel}>{cnsBiologyData.areasLabel}</h3>
+
+            <ol className={styles.questionsList}>
+              {cnsBiologyData.questions.map((question, index) => (
+                <li
+                  key={question.number}
+                  className={styles.questionItem}
+                  style={{ "--item-index": index } as CSSProperties}
+                >
+                  <span className={styles.questionNumber}>{question.number}</span>
+                  <p className={styles.questionText}>{question.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
         </div>
 
         <div className={styles.mediaCol}>
@@ -95,22 +112,6 @@ export function CnsBiology() {
         </div>
       </div>
 
-      <div className={styles.areasBlock}>
-        <h3 className={styles.areasLabel}>{cnsBiologyData.areasLabel}</h3>
-
-        <ol className={styles.questionsList}>
-          {cnsBiologyData.questions.map((question, index) => (
-            <li
-              key={question.number}
-              className={styles.questionItem}
-              style={{ "--item-index": index } as CSSProperties}
-            >
-              <span className={styles.questionNumber}>{question.number}</span>
-              <p className={styles.questionText}>{question.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
 
       <p className={styles.disclaimer}>{cnsBiologyData.disclaimer}</p>
     </section>
