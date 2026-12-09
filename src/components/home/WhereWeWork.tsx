@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { whereWeWorkData } from "@/data";
@@ -15,10 +14,10 @@ const cubes = [
 ];
 
 const cubeProps = {
-  theme: "dark" as const,
-  color: "#48D7CC",
-  accent: "#E5ECEE",
-  cubeColor: "#81b5d0",
+  theme: "light" as const,
+  color: "#087c9e",
+  accent: "#081A2B",
+  cubeColor: "#48788e",
   style: { width: "88%", height: "88%" },
 };
 
@@ -93,18 +92,6 @@ export function WhereWeWork() {
                 className={styles.card}
                 style={{ "--card-index": index } as CSSProperties}
               >
-                <Image
-                  src={card.image}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  priority={false}
-                  loading="lazy"
-                  sizes="(max-width: 899px) 78vw, 33vw"
-                  className={styles.cardBgImage}
-                />
-                <div className={styles.cardBgOverlay} aria-hidden="true" />
-
                 <div className={styles.cardContent}>
                   <div className={styles.cardMeta}>
                     <span className={styles.cardNumber}>{card.number}</span>
