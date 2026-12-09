@@ -1,0 +1,192 @@
+.section {
+  width: 100%;
+  background-color: var(--white);
+  color: var(--primary-bg);
+  padding-block: clamp(5.5rem, 10vh, 7.5rem) clamp(4rem, 8vh, 6rem);
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.5vh, 3.5rem);
+  overflow-x: hidden;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  perspective: 640px;
+}
+
+.eyebrow {
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  opacity: 0;
+  transform: translateX(-20px) rotateX(25deg);
+  transform-origin: left center;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-display);
+  color: var(--primary-bg);
+}
+
+.headingMain {
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateX(-24px) rotateX(28deg);
+  transform-origin: left center;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.headingSub {
+  font-size: clamp(1.125rem, 1.75vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+.body {
+  font-size: clamp(0.96875rem, 1.15vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--black);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+}
+
+.fullWidthBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 300ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+
+.disclaimer {
+  width: 100%;
+  padding-left: 16px;
+  border-left: 3px solid #dc2626;
+  font-size: clamp(0.96875rem, 1.15vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--primary-bg);
+}
+
+.questionsList {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.questionItem {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(340ms + var(--item-index, 0) * 90ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(340ms + var(--item-index, 0) * 90ms);
+}
+
+.questionNumber {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--primary-bg);
+}
+
+.questionText {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--black);
+}
+
+.inView .eyebrow,
+.inView .headingMain,
+.inView .headingSub,
+.inView .lead,
+.inView .fullWidthBlock,
+.inView .questionItem {
+  opacity: 1;
+  transform: none;
+}
+
+.inView .body {
+  opacity: 0.88;
+  transform: none;
+}
+
+@media (max-width: 899px) {
+  .questionItem {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eyebrow,
+  .headingMain,
+  .headingSub,
+  .lead,
+  .body,
+  .fullWidthBlock,
+  .questionItem {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .body {
+    opacity: 0.88;
+  }
+}

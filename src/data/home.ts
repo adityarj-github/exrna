@@ -48,6 +48,21 @@ export interface HowWeWorkData {
   steps: ProcessStep[];
 }
 
+export interface CnsQuestion {
+  number: string;
+  text: string;
+}
+
+export interface CnsBiologyData {
+  eyebrow: string;
+  headingMain: string;
+  headingSub: string;
+  lead: string;
+  body: string;
+  disclaimer: string;
+  questions: CnsQuestion[];
+}
+
 export const heroData: HeroData = {
   eyebrow: "Research-led biotechnology",
   heading: "Precision at the RNA layer",
@@ -154,6 +169,30 @@ export const howWeWorkData: HowWeWorkData = {
       title: "Preclinical research",
       description:
         "Research-stage evaluation. Findings are treated as provisional; no clinical or human-subject work is conducted.",
+    },
+  ],
+};
+
+export const cnsBiologyData: CnsBiologyData = {
+  eyebrow: "Research area",
+  headingMain: "CNS & GENETICALLY",
+  headingSub: "driven biology",
+  lead: "Neurological and genetically driven disease biology is one of the areas we study. Our interest is in the molecular organization underneath it.",
+  body: "Conditions with a genetic basis are, at some level, questions about sequence and about what the molecular machinery does with it. That is the level at which we work, and it is why this biology sits close to our RNA and oligonucleotide research rather than apart from it.",
+  disclaimer:
+    "This is early-stage research. We are not describing a clinical programme, a candidate, a molecular target or a route into any tissue, and nothing on this page should be read as a claim about treating a neurological condition.",
+  questions: [
+    {
+      number: "01",
+      text: "How sequence-level differences relate to molecular behaviour",
+    },
+    {
+      number: "02",
+      text: "How higher-order organization varies between biological contexts",
+    },
+    {
+      number: "03",
+      text: "What can be characterized reliably, and what cannot yet be",
     },
   ],
 };

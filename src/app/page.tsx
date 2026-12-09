@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { CnsBiology } from "@/components/home/CnsBiology";
 import { Hero } from "@/components/home/hero";
 import { HowWeWork } from "@/components/home/HowWeWork";
 import { WhereWeWork } from "@/components/home/WhereWeWork";
@@ -11,6 +12,7 @@ export default function Home() {
       <Hero />
       <WhereWeWork />
       <HowWeWork />
+      <CnsBiology />
 
       <main className={styles.main}>
         <Reveal variant="up">
