@@ -64,8 +64,9 @@ export function CnsBiology() {
                 {cnsBiologyData.headingSub}
               </span>
             </h2>
+            <p className={styles.lead}>{cnsBiologyData.lead}</p>
+
           </div>
-          <p className={styles.lead}>{cnsBiologyData.lead}</p>
           <p className={styles.body}>{cnsBiologyData.body}</p>
         </div>
 
