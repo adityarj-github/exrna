@@ -67,6 +67,14 @@
   margin-left: auto;
 }
 
+.drawerHeader {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
 .navList {
   display: flex;
   align-items: center;
@@ -133,25 +141,47 @@
 
 .menuButton {
   display: none;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
   width: 40px;
   height: 40px;
-  padding: 8px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
+  padding: 4px;
+  border: none;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 
-.menuBar {
+.rnaIcon {
   display: block;
-  width: 100%;
-  height: 2px;
-  background-color: currentColor;
-  border-radius: 999px;
+}
+
+.menuButton:focus-visible,
+.closeButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .closeButton:hover {
+    color: var(--primary);
+    transform: rotate(90deg);
+  }
 }
 
 @media (max-width: 768px) {
@@ -159,36 +189,73 @@
     display: inline-flex;
   }
 
-  .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--primary-bg);
-    color: var(--white);
-    padding: 0 var(--gutter);
-    max-height: 0;
-    overflow: hidden;
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(8, 26, 43, 0.38);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transition:
-      max-height 0.3s ease,
-      padding 0.3s ease;
+      opacity 0.35s ease,
+      visibility 0.35s ease;
   }
 
-  .scrolled .nav {
-    background-color: var(--white);
-    color: var(--primary-bg);
-    box-shadow: 0 12px 24px rgba(8, 26, 43, 0.08);
+  .backdropOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    width: min(270px, 82vw);
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 24px 32px;
+    background: rgba(8, 26, 43, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--white);
+    border-left: 1px solid rgba(72, 215, 204, 0.22);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.38s ease;
   }
 
   .navOpen {
-    max-height: 320px;
-    padding: 16px var(--gutter) 24px;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .drawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 28px;
   }
 
   .navList {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 20px;
+  }
+
+  .navLink {
+    font-size: 1.125rem;
+    padding: 6px 0;
   }
 }
 
@@ -197,7 +264,9 @@
   .header,
   .logo,
   .rnaChar,
-  .nav {
+  .nav,
+  .backdrop,
+  .closeButton {
     transition: none;
   }
 

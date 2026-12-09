@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   width: 100%;
+  height: 100svh;
   min-height: 100svh;
   display: flex;
   align-items: stretch;
@@ -19,7 +20,7 @@
   inset: 0;
   background:
     radial-gradient(circle at 65% 45%,
-      rgba(72, 215, 203, 0.093) 0%,
+      rgba(72, 215, 204, 0.093) 0%,
       rgba(8, 26, 43, 0.285) 48%,
       rgba(8, 26, 43, 0.435) 100%),
     linear-gradient(180deg,
@@ -32,24 +33,36 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-block: clamp(6.5rem, 13vh, 9rem) clamp(2.5rem, 6vh, 4.5rem);
+  height: 100%;
+  padding-block: clamp(6rem, 12vh, 8.5rem) clamp(2rem, 5vh, 3.5rem);
   padding-inline: var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: stretch;
-  gap: clamp(2rem, 4vw, 4rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
 }
 
 .leftBlock {
-  align-self: start;
-  padding-top: clamp(0.75rem, 3vh, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: clamp(0.5rem, 2.5vh, 1.75rem);
+  padding-bottom: clamp(0.5rem, 2.5vh, 2rem);
   perspective: 720px;
 }
 
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
 
 .heading {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.025em;
@@ -67,22 +80,53 @@
   color: var(--primary);
 } */
 
+.eyebrow {
+  display: inline-block;
+  padding-inline: 0;
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-inline-start: 5px;
+  color: var(--primary);
+}
+
+.eyebrowWord {
+  display: inline-block;
+  transform-origin: left center;
+  animation: rnaRevealLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(220ms + var(--word-index, 0) * 65ms) both;
+}
+
+.metaList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metaItem {
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--white);
+  animation: rnaRevealLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(480ms + var(--meta-index, 0) * 80ms) both;
+}
+
 .rightBlock {
   align-self: end;
   justify-self: end;
-  padding-bottom: clamp(1rem, 4vh, 2.75rem);
+  padding-bottom: clamp(0.5rem, 2.5vh, 2rem);
   width: 100%;
   max-width: 520px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   perspective: 640px;
 }
 
 .description {
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
   font-weight: 700;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--obg);
 }
 
@@ -151,18 +195,6 @@
   outline-offset: 4px;
 }
 
-@keyframes rnaStrandDraw {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
 @keyframes rnaRevealLeft {
   0% {
     opacity: 0;
@@ -211,27 +243,54 @@
 @media (max-width: 899px) {
   .inner {
     grid-template-columns: 1fr;
-    align-content: space-between;
-    gap: 28px;
+    grid-template-rows: 1fr auto auto;
+    gap: 18px;
+    padding-block: 5.5rem 1.75rem;
   }
 
   .leftBlock {
-    padding-top: clamp(0.5rem, 2vh, 1.5rem);
-    padding-bottom: 0;
+    display: contents;
+  }
+
+  .headingGroup {
+    order: 1;
+    align-self: start;
+    padding-top: 7vh;
+  }
+
+  .eyebrow {
+    padding-inline-start: 1px;
   }
 
   .rightBlock {
+    order: 2;
+    align-self: end;
+    /* justify-self: start; */
     padding-top: 0;
-    padding-bottom: clamp(0.75rem, 3vh, 2rem);
-    justify-self: start;
+    padding-bottom: 5vh;
     max-width: 560px;
+    gap: 18px;
+  }
+
+  .metaList {
+    order: 3;
+    align-self: end;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding-bottom: 1vh;
+  }
+
+  .metaItem {
+    font-size: 0.8125rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .strandLine,
   .headingWord,
+  .eyebrowWord,
+  .metaItem,
   .descWord,
   .actions {
     animation: none;

@@ -6,6 +6,7 @@ import styles from "./hero.module.css";
 
 export function Hero() {
     const headingWords = heroData.heading.split(" ");
+    const eyebrowWords = heroData.eyebrow.split(" ");
     const descriptionWords = heroData.description.split(" ");
 
     return (
@@ -23,31 +24,61 @@ export function Hero() {
 
             <div className={styles.inner}>
                 <div className={styles.leftBlock}>
-                    <h1
-                        id="hero-heading"
-                        className={styles.heading}
-                        aria-label={heroData.heading}
-                    >
-                        <span aria-hidden="true">
-                            {headingWords.map((word, index) => {
-                                const isAccent =
-                                    word.replace(/[^a-zA-Z]/g, "") === heroData.accentWord;
+                    <div className={styles.headingGroup}>
+                        <h1
+                            id="hero-heading"
+                            className={styles.heading}
+                            aria-label={heroData.heading}
+                        >
+                            <span aria-hidden="true">
+                                {headingWords.map((word, index) => {
+                                    const isAccent =
+                                        word.replace(/[^a-zA-Z]/g, "") === heroData.accentWord;
 
-                                return (
+                                    return (
+                                        <Fragment key={`${word}-${index}`}>
+                                            <span
+                                                className={`${styles.headingWord} ${isAccent ? styles.accentWord : ""
+                                                    }`}
+                                                style={{ "--word-index": index } as CSSProperties}
+                                            >
+                                                {word}
+                                            </span>
+                                            {index < headingWords.length - 1 ? " " : ""}
+                                        </Fragment>
+                                    );
+                                })}
+                            </span>
+                        </h1>
+
+                        <p className={styles.eyebrow} aria-label={heroData.eyebrow}>
+                            <span aria-hidden="true">
+                                {eyebrowWords.map((word, index) => (
                                     <Fragment key={`${word}-${index}`}>
                                         <span
-                                            className={`${styles.headingWord} ${isAccent ? styles.accentWord : ""
-                                                }`}
+                                            className={styles.eyebrowWord}
                                             style={{ "--word-index": index } as CSSProperties}
                                         >
                                             {word}
                                         </span>
-                                        {index < headingWords.length - 1 ? " " : ""}
+                                        {index < eyebrowWords.length - 1 ? " " : ""}
                                     </Fragment>
-                                );
-                            })}
-                        </span>
-                    </h1>
+                                ))}
+                            </span>
+                        </p>
+                    </div>
+
+                    <ul className={styles.metaList} aria-label="Company details">
+                        {heroData.meta.map((item, index) => (
+                            <li
+                                key={item}
+                                className={styles.metaItem}
+                                style={{ "--meta-index": index } as CSSProperties}
+                            >
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
                 <div className={styles.rightBlock}>
