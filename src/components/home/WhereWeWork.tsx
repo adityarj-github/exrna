@@ -18,7 +18,11 @@ const cubeProps = {
   color: "#087c9e",
   accent: "#081A2B",
   cubeColor: "#48788e",
-  style: { width: "88%", height: "88%" },
+  style: {
+    width: "108%",
+    height: "108%",
+    overflow: "visible",
+  },
 };
 
 function CubePlaceholder() {
