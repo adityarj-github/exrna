@@ -53,18 +53,16 @@ export function HowWeWork() {
     >
       <div className={styles.header}>
         <div className={styles.headerLeft}>
-          <p className={styles.eyebrow}>{howWeWorkData.eyebrow}</p>
-          <h2 id="how-we-work-heading" className={styles.heading}>
-            <span className={styles.headingSmall}>
-              {howWeWorkData.headingPrefix}
-            </span>
-            <span className={styles.headingLarge}>
-              {howWeWorkData.headingMain}
-            </span>
+          <h2 id="how-we-work-heading" className={styles.sectionTitle}>
+            {howWeWorkData.eyebrow}
           </h2>
+          <p className={styles.headerDescription}>{howWeWorkData.description}</p>
         </div>
 
-        <p className={styles.headerDescription}>{howWeWorkData.description}</p>
+        <h3 className={styles.headingRight}>
+          <span className={styles.headingSmall}>{howWeWorkData.headingPrefix}</span>
+          <span className={styles.headingLarge}>{howWeWorkData.headingMain}</span>
+        </h3>
       </div>
 
       <ol className={styles.tree}>

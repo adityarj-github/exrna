@@ -11,7 +11,7 @@
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: end;
+  align-items: start;
   gap: clamp(1.5rem, 4vw, 4rem);
   margin-bottom: clamp(3rem, 7vh, 5.5rem);
 }
@@ -20,72 +20,74 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 18px;
   perspective: 640px;
 }
 
-.eyebrow {
-  font-size: clamp(0.875rem, 1.1vw, 1rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--black);
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--primary-bg);
   opacity: 0;
-  transform: translateX(-18px) rotateX(25deg);
+  transform: translateX(-24px) rotateX(28deg);
   transform-origin: left center;
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
 }
 
-.heading {
+.headingRight {
+  justify-self: end;
+  max-width: 620px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
   font-family: var(--font-display);
   color: var(--primary-bg);
 }
 
+.headerDescription {
+  max-width: 520px;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
 .headingSmall {
-  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.75rem);
   font-weight: 600;
   line-height: 1.2;
   color: var(--primary-bg);
   opacity: 0;
-  transform: translateX(-20px);
+  transform: translateX(20px);
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 110ms,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 110ms;
 }
 
 .headingLarge {
-  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.02;
   letter-spacing: -0.025em;
   color: var(--primary-bg);
   opacity: 0;
-  transform: translateX(-24px) rotateX(28deg);
-  transform-origin: left center;
+  transform: translateX(24px) rotateX(24deg);
+  transform-origin: right center;
   transition:
     opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
-}
-
-.headerDescription {
-  justify-self: end;
-  max-width: 520px;
-  text-align: right;
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
-  font-weight: 700;
-  line-height: 1.55;
-  color: var(--primary-bg);
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 240ms;
 }
 
 /* Horizontal zig-zag tree for desktop */
@@ -108,11 +110,9 @@
   height: 2px;
   transform: translateY(-50%) scaleX(0);
   transform-origin: left center;
-  background: linear-gradient(
-    90deg,
-    var(--primary) 0%,
-    rgba(8, 26, 43, 0.28) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--primary) 0%,
+      rgba(8, 26, 43, 0.28) 100%);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
 }
 
@@ -141,8 +141,7 @@
   transform: scale(0.3);
   transition:
     opacity 0.45s ease calc(240ms + var(--step-index, 0) * 100ms),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)
-      calc(240ms + var(--step-index, 0) * 100ms);
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(240ms + var(--step-index, 0) * 100ms);
 }
 
 .branchCard {
@@ -157,10 +156,8 @@
   background-color: var(--obg);
   opacity: 0;
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)
-      calc(300ms + var(--step-index, 0) * 100ms),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)
-      calc(300ms + var(--step-index, 0) * 100ms);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(300ms + var(--step-index, 0) * 100ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(300ms + var(--step-index, 0) * 100ms);
 }
 
 .stepOdd .branchCard {
@@ -184,8 +181,7 @@
   height: 42px;
   background-color: rgba(8, 26, 43, 0.28);
   transform: translateX(-50%) scaleY(0);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(280ms + var(--step-index, 0) * 100ms);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(280ms + var(--step-index, 0) * 100ms);
 }
 
 .stepOdd .stepStem {
@@ -224,7 +220,7 @@
   opacity: 0.85;
 }
 
-.inView .eyebrow,
+.inView .sectionTitle,
 .inView .headingSmall,
 .inView .headingLarge,
 .inView .headerDescription,
@@ -252,8 +248,12 @@
   }
 
   .headerDescription {
+    max-width: 620px;
+  }
+
+  .headingRight {
     justify-self: end;
-    text-align: right;
+    max-width: 100%;
   }
 
   .tree {
@@ -272,11 +272,9 @@
     height: auto;
     transform: translateX(-50%) scaleY(0);
     transform-origin: top center;
-    background: linear-gradient(
-      180deg,
-      var(--primary) 0%,
-      rgba(8, 26, 43, 0.28) 100%
-    );
+    background: linear-gradient(180deg,
+        var(--primary) 0%,
+        rgba(8, 26, 43, 0.28) 100%);
   }
 
   .inView .tree::before {
@@ -372,6 +370,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .eyebrow,
   .headingSmall,
   .headingLarge,
