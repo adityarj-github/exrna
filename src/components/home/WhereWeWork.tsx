@@ -39,10 +39,12 @@ export function WhereWeWork() {
     const section = sectionRef.current;
     if (!section) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        typeof IntersectionObserver === "undefined") {
-      setIsInView(true);
-      return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      const id = window.requestAnimationFrame(() => setIsInView(true));
+      return () => window.cancelAnimationFrame(id);
     }
 
     const observer = new IntersectionObserver(([entry]) => {

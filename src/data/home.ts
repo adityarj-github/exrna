@@ -44,6 +44,7 @@ export interface HowWeWorkData {
   headingPrefix: string;
   headingMain: string;
   description: string;
+  backgroundImage: string;
   steps: ProcessStep[];
 }
 
@@ -116,6 +117,7 @@ export const howWeWorkData: HowWeWorkData = {
   headingMain: "Preclinical research",
   description:
     "A high-level view of how a research question progresses. It is a conceptual sequence rather than a claim that every project reaches every stage.",
+  backgroundImage: "/how-we-work.png",
   steps: [
     {
       number: "01",

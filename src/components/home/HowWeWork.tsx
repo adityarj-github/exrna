@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { howWeWorkData } from "@/data";
 import styles from "./HowWeWork.module.css";
 
@@ -51,6 +52,16 @@ export function HowWeWork() {
       data-in-view={isInView}
       aria-labelledby="how-we-work-heading"
     >
+      <Image
+        src={howWeWorkData.backgroundImage}
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        className={styles.bgImage}
+      />
+      <div className={styles.bgOverlay} aria-hidden="true" />
+
       <div className={styles.header}>
         <div className={styles.headerLeft}>
           <h2 id="how-we-work-heading" className={styles.sectionTitle}>
@@ -65,36 +76,24 @@ export function HowWeWork() {
         </h3>
       </div>
 
-      <ol className={styles.tree}>
-        {howWeWorkData.steps.map((step, index) => {
-          const isOdd = index % 2 === 0;
-          return (
+      <div className={styles.stepsViewport}>
+        <ol className={styles.stepsTrack}>
+          {howWeWorkData.steps.map((step, index) => (
             <li
               key={step.number}
-              className={`${styles.step} ${
-                isOdd ? styles.stepOdd : styles.stepEven
-              }`}
-              style={
-                {
-                  "--step-index": index,
-                  "--step-pos": index + 1,
-                } as CSSProperties
-              }
+              className={styles.step}
+              style={{ "--step-index": index } as CSSProperties}
             >
-              <div className={styles.nodeWrapper} aria-hidden="true">
-                <span className={styles.nodeDot} />
-              </div>
-
-              <div className={styles.branchCard}>
-                <span className={styles.stepStem} aria-hidden="true" />
+              <div className={styles.counterHeading}>
                 <span className={styles.stepNumber}>{step.number}</span>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepDescription}>{step.description}</p>
+                <h4 className={styles.stepTitle}>{step.title}</h4>
+
               </div>
+              <p className={styles.stepDescription}>{step.description}</p>
             </li>
-          );
-        })}
-      </ol>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
