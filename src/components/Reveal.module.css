@@ -1,0 +1,38 @@
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.up {
+  transform: translateY(26px);
+}
+
+.left {
+  transform: translateX(-24px);
+}
+
+.scale {
+  transform: translateY(18px) scale(0.95);
+}
+
+.rna {
+  transform: translateX(-20px) rotateX(28deg) rotateZ(-2deg);
+  transform-origin: left center;
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

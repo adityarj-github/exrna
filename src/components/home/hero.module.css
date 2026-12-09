@@ -10,6 +10,12 @@
   color: var(--white);
 }
 
+.bgParallax {
+  position: absolute;
+  inset: -10% 0 -6% 0;
+  will-change: transform;
+}
+
 .bgImage {
   object-fit: cover;
   object-position: center;
@@ -70,6 +76,22 @@
   max-width: 13ch;
 }
 
+.wordExitLeft {
+  display: inline-block;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.wordExitStrand {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.actionsExit {
+  will-change: transform, opacity;
+}
+
 .headingWord {
   display: inline-block;
   transform-origin: left center;
@@ -104,6 +126,7 @@
 }
 
 .metaItem {
+  display: block;
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 700;
   line-height: 1.4;

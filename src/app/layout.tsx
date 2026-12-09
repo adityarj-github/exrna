@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { involve, switzer } from "./fonts";
 import "./globals.css";
 
@@ -13,8 +14,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${switzer.variable} ${involve.variable}`}>
       <body>
-        <Header />
-        {children}
+        <SmoothScrollProvider>
+          <Header />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

@@ -6,16 +6,12 @@
   z-index: 100;
   background-color: transparent;
   color: var(--white);
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: color 0.28s ease;
 }
 
-.scrolled {
-  background-color: var(--white);
-  color: var(--primary-bg);
-  box-shadow: 0 4px 24px rgba(8, 26, 43, 0.08);
+.onLightBg {
+  background-color: transparent;
+  color: var(--black);
 }
 
 .inner {
@@ -28,6 +24,18 @@
   gap: 24px;
 }
 
+@keyframes headerItemReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .logoLink {
   position: relative;
   display: inline-flex;
@@ -35,6 +43,7 @@
   flex-shrink: 0;
   width: 100px;
   height: 50px;
+  animation: headerItemReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .logo {
@@ -55,11 +64,11 @@
   opacity: 0;
 }
 
-.scrolled .logoLight {
+.onLightBg .logoLight {
   opacity: 0;
 }
 
-.scrolled .logoDark {
+.onLightBg .logoDark {
   opacity: 1;
 }
 
@@ -84,6 +93,13 @@
 
 .navItem {
   perspective: 520px;
+}
+
+@media (min-width: 769px) {
+  .navItem {
+    animation: headerItemReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+      calc(80ms + var(--nav-index, 0) * 55ms) both;
+  }
 }
 
 .navLink {
@@ -152,8 +168,16 @@
   cursor: pointer;
 }
 
-.rnaIcon {
+.hamburgerIcon {
   display: block;
+  width: 26px;
+  height: 26px;
+  filter: brightness(0) invert(1);
+  transition: filter 0.28s ease;
+}
+
+.onLightBg .hamburgerIcon {
+  filter: none;
 }
 
 .menuButton:focus-visible,
@@ -260,6 +284,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logoLink,
+  .navItem {
+    animation: none;
+  }
 
   .header,
   .logo,

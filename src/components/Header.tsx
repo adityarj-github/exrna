@@ -1,27 +1,104 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { headerNavItems } from "@/data";
 import styles from "./Header.module.css";
-import { text } from "stream/consumers";
 
-const SCROLL_THRESHOLD = 24;
+function parseRgba(color: string): [number, number, number, number] | null {
+  const match = color.match(
+    /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i
+  );
+  if (!match) return null;
+  return [
+    Number(match[1]),
+    Number(match[2]),
+    Number(match[3]),
+    match[4] !== undefined ? Number(match[4]) : 1,
+  ];
+}
+
+function isLightElementUnderPoint(
+  headerEl: HTMLElement,
+  x: number,
+  y: number
+): boolean {
+  const elements = document.elementsFromPoint(x, y);
+  const layers: [number, number, number, number][] = [];
+
+  for (const node of elements) {
+    if (headerEl.contains(node) || !(node instanceof HTMLElement)) {
+      continue;
+    }
+
+    const themeOverride = node.dataset.headerTheme;
+    if (themeOverride === "light") return true;
+    if (themeOverride === "dark") return false;
+
+    const rgba = parseRgba(getComputedStyle(node).backgroundColor);
+    if (!rgba || rgba[3] <= 0.02) continue;
+
+    layers.push(rgba);
+    if (rgba[3] >= 0.99) break;
+  }
+
+  // Composite layers bottom-up over default white background
+  let r = 255;
+  let g = 255;
+  let b = 255;
+
+  for (let i = layers.length - 1; i >= 0; i -= 1) {
+    const [lr, lg, lb, alpha] = layers[i];
+    r = lr * alpha + r * (1 - alpha);
+    g = lg * alpha + g * (1 - alpha);
+    b = lb * alpha + b * (1 - alpha);
+  }
+
+  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return luminance > 0.55;
+}
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const [onLightBg, setOnLightBg] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
+    let rafId = 0;
+
+    const detectBackground = () => {
+      const headerEl = headerRef.current;
+      if (!headerEl) return;
+
+      const rect = headerEl.getBoundingClientRect();
+      const sampleY = Math.max(1, Math.round(rect.top + rect.height / 2));
+      const sampleX = Math.round(window.innerWidth * 0.5);
+
+      const nextIsLight = isLightElementUnderPoint(headerEl, sampleX, sampleY);
+      setOnLightBg((prev) => (prev === nextIsLight ? prev : nextIsLight));
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const scheduleDetect = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        detectBackground();
+      });
+    };
+
+    detectBackground();
+    window.addEventListener("scroll", scheduleDetect, { passive: true });
+    window.addEventListener("resize", scheduleDetect, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleDetect);
+      window.removeEventListener("resize", scheduleDetect);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -44,8 +121,9 @@ export function Header() {
 
   return (
     <header
-      className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}
-      data-scrolled={isScrolled}
+      ref={headerRef}
+      className={`${styles.header} ${onLightBg ? styles.onLightBg : ""}`}
+      data-light-bg={onLightBg}
     >
       <div className={styles.inner}>
         <Link
@@ -81,54 +159,14 @@ export function Header() {
           aria-controls="primary-navigation"
           onClick={() => setIsMenuOpen(true)}
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
+          <Image
+            src="/humburger.svg"
+            alt=""
+            width={26}
+            height={26}
             aria-hidden="true"
-            className={styles.rnaIcon}
-          >
-            <path
-              d="M3 8.5C7 4.5 11 12.5 15 8.5C19 4.5 22 10.5 25 8.5"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-            />
-            <path
-              d="M3 19.5C7 23.5 11 15.5 15 19.5C19 23.5 22 17.5 25 19.5"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-            />
-            <line
-              x1="8.5"
-              y1="9"
-              x2="8.5"
-              y2="19"
-              stroke="var(--primary)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <line
-              x1="15"
-              y1="8.5"
-              x2="15"
-              y2="19.5"
-              stroke="var(--primary)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <line
-              x1="21.5"
-              y1="9"
-              x2="21.5"
-              y2="19"
-              stroke="var(--primary)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-          </svg>
+            className={styles.hamburgerIcon}
+          />
         </button>
 
         <div
@@ -167,8 +205,12 @@ export function Header() {
           </div>
 
           <ul className={styles.navList}>
-            {headerNavItems.map((item) => (
-              <li key={item.href} className={styles.navItem}>
+            {headerNavItems.map((item, index) => (
+              <li
+                key={item.href}
+                className={styles.navItem}
+                style={{ "--nav-index": index } as CSSProperties}
+              >
                 <Link
                   href={item.href}
                   className={styles.navLink}
