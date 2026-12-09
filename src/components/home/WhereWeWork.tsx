@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { whereWeWorkData } from "@/data";
 import InteractiveCnsCube from "./cubes/InteractiveCnsCube";
@@ -105,16 +106,28 @@ export function WhereWeWork() {
               className={styles.card}
               style={{ "--card-index": index } as CSSProperties}
             >
-              <div className={styles.cardMeta}>
-                <span className={styles.cardNumber}>{card.number}</span>
-                <span className={styles.cardLabel}>{card.label}</span>
-              </div>
+              <Image
+                src={card.image}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 899px) 78vw, 33vw"
+                className={styles.cardBgImage}
+              />
+              <div className={styles.cardBgOverlay} aria-hidden="true" />
 
-              <div className={styles.thumbnail}>{renderCube(index)}</div>
+              <div className={styles.cardContent}>
+                <div className={styles.cardMeta}>
+                  <span className={styles.cardNumber}>{card.number}</span>
+                  <span className={styles.cardLabel}>{card.label}</span>
+                </div>
 
-              <div className={styles.cardBody}>
-                <h3 className={styles.cardTitle}>{card.title}</h3>
-                <p className={styles.cardDescription}>{card.description}</p>
+                <div className={styles.thumbnail}>{renderCube(index)}</div>
+
+                <div className={styles.cardBody}>
+                  <h3 className={styles.cardTitle}>{card.title}</h3>
+                  <p className={styles.cardDescription}>{card.description}</p>
+                </div>
               </div>
             </article>
           ))}

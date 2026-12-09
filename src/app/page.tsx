@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { Hero } from "@/components/home/hero";
+import { HowWeWork } from "@/components/home/HowWeWork";
 import { WhereWeWork } from "@/components/home/WhereWeWork";
 import { companyData, contactData } from "@/data";
 import styles from "./page.module.css";
@@ -9,6 +10,7 @@ export default function Home() {
     <div className={styles.page}>
       <Hero />
       <WhereWeWork />
+      <HowWeWork />
 
       <main className={styles.main}>
         <Reveal variant="up">
