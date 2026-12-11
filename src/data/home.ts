@@ -62,6 +62,18 @@ export interface CapabilitiesData {
   cards: CapabilityCard[];
 }
 
+export interface ResearchPrinciple {
+  title: string;
+  description: string;
+}
+
+export interface ResearchPrinciplesData {
+  eyebrow: string;
+  heading: string;
+  image: string;
+  principles: ResearchPrinciple[];
+}
+
 export interface CnsQuestion {
   number: string;
   text: string;
@@ -249,6 +261,34 @@ export const capabilitiesData: CapabilitiesData = {
       href: "https://exrna.com/capabilities.html#quality",
       image:
         "/exrna-capabilities-visuals-webp/05-research-quality-documentation.webp",
+    },
+  ],
+};
+
+export const researchPrinciplesData: ResearchPrinciplesData = {
+  eyebrow: "Research principles",
+  heading: "How we describe our work",
+  image: "/research-principle.png",
+  principles: [
+    {
+      title: "Research and preclinical stage",
+      description:
+        "All work described publicly is at a research or preclinical stage. We do not describe clinical activity, approved products or regulatory outcomes.",
+    },
+    {
+      title: "No therapeutic or comparative claims",
+      description:
+        "Our public materials make no claim of therapeutic benefit, no comparison to any other approach or product, and no assertion about outcomes.",
+    },
+    {
+      title: "Deliberate disclosure",
+      description:
+        "We describe our areas of research at a high level. Research-stage detail — including molecular designs, materials, methods and results — is not published.",
+    },
+    {
+      title: "Careful language",
+      description:
+        "We aim to be precise about what is established and what is not. Where a question is unresolved, we describe it as unresolved.",
     },
   ],
 };

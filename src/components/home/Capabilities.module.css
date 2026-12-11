@@ -145,7 +145,7 @@
   justify-content: space-between;
 }
 
-.cardFade {
+/* .cardFade {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -156,7 +156,7 @@
     rgba(255, 255, 255, 0.38) 36%,
     rgba(255, 255, 255, 0) 72%
   );
-}
+} */
 
 .cardTitle {
   max-width: 32ch;
