@@ -2,6 +2,7 @@ import { Reveal } from "@/components/Reveal";
 import { CnsBiology } from "@/components/home/CnsBiology";
 import { Hero } from "@/components/home/hero";
 import { HowWeWork } from "@/components/home/HowWeWork";
+import { MicrobialBiology } from "@/components/home/MicrobialBiology";
 import { WhereWeWork } from "@/components/home/WhereWeWork";
 import { companyData, contactData } from "@/data";
 import styles from "./page.module.css";
@@ -13,8 +14,9 @@ export default function Home() {
       <WhereWeWork />
       <HowWeWork />
       <CnsBiology />
+      <MicrobialBiology />
 
-      <main className={styles.main}>
+      {/* <main className={styles.main}>
         <Reveal variant="up">
           <section
             className={styles.overview}
@@ -81,7 +83,7 @@ export default function Home() {
             </Reveal>
           </section>
         </Reveal>
-      </main>
+      </main> */}
     </div>
   );
 }

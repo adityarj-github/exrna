@@ -66,6 +66,17 @@ export interface CnsBiologyData {
   questions: CnsQuestion[];
 }
 
+export interface MicrobialBiologyData {
+  eyebrow: string;
+  headingMain: string;
+  headingSub: string;
+  lead: string;
+  body: string;
+  poster: string;
+  video: string;
+  disclaimer: string;
+}
+
 export const heroData: HeroData = {
   eyebrow: "Research-led biotechnology",
   heading: "Precision at the RNA layer",
@@ -201,4 +212,15 @@ export const cnsBiologyData: CnsBiologyData = {
       text: "What can be characterized reliably, and what cannot yet be",
     },
   ],
+};
+
+export const microbialBiologyData: MicrobialBiologyData = {
+  eyebrow: "Research area / 02",
+  headingMain: "Microbial biology",
+  headingSub: "as a research platform",
+  lead: "We study beneficial microbial systems and the molecules they produce as serious preclinical research — not as a consumer or wellness product.",
+  body: "Microbial communities are productive molecular systems. They generate a wide range of outputs, respond to their environment, and maintain organization across scales far larger than a single cell, which makes them a useful place to ask questions about molecular organization.\n\nOur work here is characterization and biological investigation at a research and preclinical stage.",
+  poster: "/research-area-vdo-a2.webp",
+  video: "/research-area-vdo-a2.mp4",
+  disclaimer: "We publish no strain identity, no formulation and no product claim of any kind.",
 };
