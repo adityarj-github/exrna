@@ -1,4 +1,5 @@
 import { CnsBiology } from "@/components/home/CnsBiology";
+import { Capabilities } from "@/components/home/Capabilities";
 import { Hero } from "@/components/home/hero";
 import { HowWeWork } from "@/components/home/HowWeWork";
 import { MicrobialBiology } from "@/components/home/MicrobialBiology";
@@ -13,6 +14,7 @@ export default function Home() {
       <HowWeWork />
       <CnsBiology />
       <MicrobialBiology />
+      <Capabilities />
     </div>
   );
 }

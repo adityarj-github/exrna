@@ -48,6 +48,20 @@ export interface HowWeWorkData {
   steps: ProcessStep[];
 }
 
+export interface CapabilityCard {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+}
+
+export interface CapabilitiesData {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  cards: CapabilityCard[];
+}
+
 export interface CnsQuestion {
   number: string;
   text: string;
@@ -188,6 +202,53 @@ export const howWeWorkData: HowWeWorkData = {
       title: "Preclinical research",
       description:
         "Research-stage evaluation. Findings are treated as provisional; no clinical or human-subject work is conducted.",
+    },
+  ],
+};
+
+export const capabilitiesData: CapabilitiesData = {
+  eyebrow: "Capabilities",
+  heading: "Our research capabilities",
+  description:
+    "Computational, molecular, cell-based and preclinical research capabilities, supported by documented research records.",
+  cards: [
+    {
+      title: "Computational & sequence–structure analysis",
+      description:
+        "Computational analysis relating sequence information to structural possibility, used to frame research questions before laboratory work.",
+      href: "https://exrna.com/capabilities.html#computational",
+      image:
+        "/exrna-capabilities-visuals-webp/01-computational-sequence-structure.webp",
+    },
+    {
+      title: "Molecular characterization",
+      description:
+        "Characterization of molecular material to establish identity, composition and behaviour under defined research conditions.",
+      href: "https://exrna.com/capabilities.html#characterization",
+      image:
+        "/exrna-capabilities-visuals-webp/02-molecular-characterization.webp",
+    },
+    {
+      title: "Cell-based research",
+      description:
+        "Cell-based research used to observe molecular behaviour in a biological context rather than in isolation.",
+      href: "https://exrna.com/capabilities.html#cell-based",
+      image: "/exrna-capabilities-visuals-webp/03-cell-based-research.webp",
+    },
+    {
+      title: "Preclinical evaluation",
+      description:
+        "Evaluation at a research and preclinical stage. No clinical or human-subject research is conducted or described.",
+      href: "https://exrna.com/capabilities.html#preclinical",
+      image: "/exrna-capabilities-visuals-webp/04-preclinical-evaluation.webp",
+    },
+    {
+      title: "Research quality & documentation",
+      description:
+        "Documentation and record-keeping that allow an observation to be traced back to the conditions that produced it.",
+      href: "https://exrna.com/capabilities.html#quality",
+      image:
+        "/exrna-capabilities-visuals-webp/05-research-quality-documentation.webp",
     },
   ],
 };

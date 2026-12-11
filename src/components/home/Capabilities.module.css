@@ -1,0 +1,310 @@
+.section {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(3rem, 7vh, 5.5rem);
+  padding-block: clamp(5.5rem, 10vh, 7.5rem) clamp(3rem, 6vh, 4.5rem);
+  background-color: var(--white);
+  color: var(--primary-bg);
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+  padding-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.headerTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.eyebrow {
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.heading {
+  max-width: 650px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.description {
+  max-width: 520px;
+  padding-bottom: 4px;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--primary-bg);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+
+.cardsArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scrollControls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-inline: var(--gutter);
+}
+
+.cardsViewport {
+  width: 100%;
+  padding: 0 var(--gutter) 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.cardsViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.cardsViewport:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.cardsTrack {
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: clamp(14px, 1.5vw, 22px);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 clamp(380px, 36vw, 500px);
+  width: clamp(380px, 36vw, 500px);
+  aspect-ratio: 4 / 2.8;
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #000;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(240ms + var(--card-index, 0) * 90ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(240ms + var(--card-index, 0) * 90ms);
+  scroll-snap-align: start;
+}
+
+.cardImage {
+  z-index: 0;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardFade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.38) 36%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.cardTitle {
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: #000;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cardDescription {
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.55;
+  color: #000;
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #000;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 5px;
+}
+
+.readMore span {
+  transition: transform 0.2s ease;
+}
+
+.readMore:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.scrollButton {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(8, 26, 43, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--primary-bg);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+}
+
+.scrollIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scrollButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.inView .eyebrow,
+.inView .heading,
+.inView .description,
+.inView .scrollButton,
+.inView .card {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .cardImage {
+    transform: scale(1.045);
+  }
+
+  .readMore:hover span {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 899px) {
+  .section {
+    min-height: auto;
+    gap: clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    flex-basis: clamp(320px, 88vw, 400px);
+    width: clamp(320px, 88vw, 400px);
+    aspect-ratio: 4 / 2.8;
+  }
+
+  .cardTitle {
+    font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+  }
+
+  .cardDescription {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .heading,
+  .description,
+  .card,
+  .cardImage,
+  .readMore span,
+  .scrollButton {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scrollButton:hover {
+    border-color: var(--primary-bg);
+    background: var(--primary-bg);
+    color: white;
+  }
+}
