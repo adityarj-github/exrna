@@ -61,6 +61,7 @@ export interface CnsBiologyData {
   body: string;
   image: string;
   video: string;
+  poster: string;
   areasLabel: string;
   disclaimer: string;
   questions: CnsQuestion[];
@@ -74,6 +75,10 @@ export interface MicrobialBiologyData {
   body: string;
   poster: string;
   video: string;
+  researchPoints: {
+    title: string;
+    description: string;
+  }[];
   disclaimer: string;
 }
 
@@ -194,7 +199,8 @@ export const cnsBiologyData: CnsBiologyData = {
   lead: "Neurological and genetically driven disease biology is one of the areas we study. Our interest is in the molecular organization underneath it.",
   body: "Conditions with a genetic basis are, at some level, questions about sequence and about what the molecular machinery does with it. That is the level at which we work, and it is why this biology sits close to our RNA and oligonucleotide research rather than apart from it.",
   image: "/research-area.png",
-  video: "/research-area-vdo.webp",
+  video: "/research-area-vdo-pingpong.mp4",
+  poster: "/research-area-vdo.webp",
   areasLabel: "Primary area of research",
   disclaimer:
     "This is early-stage research. We are not describing a clinical programme, a candidate, a molecular target or a route into any tissue, and nothing on this page should be read as a claim about treating a neurological condition.",
@@ -221,6 +227,28 @@ export const microbialBiologyData: MicrobialBiologyData = {
   lead: "We study beneficial microbial systems and the molecules they produce as serious preclinical research — not as a consumer or wellness product.",
   body: "Microbial communities are productive molecular systems. They generate a wide range of outputs, respond to their environment, and maintain organization across scales far larger than a single cell, which makes them a useful place to ask questions about molecular organization.\n\nOur work here is characterization and biological investigation at a research and preclinical stage.",
   poster: "/research-area-vdo-a2.webp",
-  video: "/research-area-vdo-a2.mp4",
+  video: "/research-area-vdo-a2-pingpong.mp4",
+  researchPoints: [
+    {
+      title: "Characterization",
+      description:
+        "Establishing identity, composition and behaviour of microbial material under defined research conditions.",
+    },
+    {
+      title: "Biological investigation",
+      description:
+        "Studying molecular outputs and how they behave in a controlled biological context.",
+    },
+    {
+      title: "Candidate assessment",
+      description:
+        "Assessing which research candidates merit further study, on written criteria set in advance.",
+    },
+    {
+      title: "Preclinical research",
+      description:
+        "Research-stage evaluation only. No clinical or human-subject work is conducted or described.",
+    },
+  ],
   disclaimer: "We publish no strain identity, no formulation and no product claim of any kind.",
 };

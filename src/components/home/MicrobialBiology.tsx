@@ -51,47 +51,49 @@ export function MicrobialBiology() {
       data-in-view={isInView}
       aria-labelledby="microbial-biology-heading"
     >
-      <div className={styles.splitGrid}>
-        <div className={styles.mediaCol}>
-          <div className={styles.imageFrame}>
-            <video
-              poster={microbialBiologyData.poster}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              onCanPlay={() => setIsVideoLoaded(true)}
-              className={`${styles.videoAsset} ${isVideoLoaded ? styles.videoLoaded : ""}`}
-              aria-label="Microbial biology molecular visualization"
-            >
-              <source src={microbialBiologyData.video} type="video/mp4" />
-            </video>
-          </div>
-        </div>
+      <video
+        poster={microbialBiologyData.poster}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        onCanPlay={() => setIsVideoLoaded(true)}
+        className={`${styles.backgroundAsset} ${isVideoLoaded ? styles.videoLoaded : ""}`}
+        aria-label="Microbial biology molecular visualization"
+      >
+        <source src={microbialBiologyData.video} type="video/mp4" />
+      </video>
+      <div className={styles.blackOverlay} aria-hidden="true" />
 
-        <div className={styles.infoCol}>
-          <div className={styles.infoTop}>
-            <p className={styles.eyebrow}>{microbialBiologyData.eyebrow}</p>
-            <h2 id="microbial-biology-heading" className={styles.heading}>
-              <span className={styles.headingMain}>
-                {microbialBiologyData.headingMain}
-              </span>
-              <span className={styles.headingSub}>
-                {microbialBiologyData.headingSub}
-              </span>
-            </h2>
-            <p className={styles.lead}>{microbialBiologyData.lead}</p>
-          </div>
-          <p className={styles.body}>
-            {microbialBiologyData.body.split("\n\n").map((paragraph) => (
-              <span key={paragraph}>{paragraph}</span>
-            ))}
-          </p>
+      <div className={styles.content}>
+        <div className={styles.infoTop}>
+          <p className={styles.eyebrow}>{microbialBiologyData.eyebrow}</p>
+          <h2 id="microbial-biology-heading" className={styles.heading}>
+            <span className={styles.headingMain}>
+              {microbialBiologyData.headingMain}
+            </span>
+            <span className={styles.headingSub}>
+              {microbialBiologyData.headingSub}
+            </span>
+          </h2>
+          <p className={styles.lead}>{microbialBiologyData.lead}</p>
         </div>
+        <p className={styles.body}>
+          {microbialBiologyData.body.split("\n\n").map((paragraph) => (
+            <span key={paragraph}>{paragraph}</span>
+          ))}
+        </p>
+        <ol className={styles.researchPoints}>
+          {microbialBiologyData.researchPoints.map((point) => (
+            <li className={styles.researchPoint} key={point.title}>
+              <h3 className={styles.pointTitle}>{point.title}</h3>
+              <p className={styles.pointDescription}>{point.description}</p>
+            </li>
+          ))}
+        </ol>
+        <p className={styles.disclaimer}>{microbialBiologyData.disclaimer}</p>
       </div>
-
-      <p className={styles.disclaimer}>{microbialBiologyData.disclaimer}</p>
     </section>
   );
 }

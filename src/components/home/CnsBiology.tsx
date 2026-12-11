@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
 import { cnsBiologyData } from "@/data";
 import styles from "./CnsBiology.module.css";
 
@@ -52,68 +51,55 @@ export function CnsBiology() {
       data-in-view={isInView}
       aria-labelledby="cns-biology-heading"
     >
-      <div className={styles.splitGrid}>
-        <div className={styles.infoCol}>
-          <div className={styles.infoTop}>
-            <p className={styles.eyebrow}>{cnsBiologyData.eyebrow}</p>
-            <h2 id="cns-biology-heading" className={styles.heading}>
-              <span className={styles.headingMain}>
-                {cnsBiologyData.headingMain}
-              </span>
-              <span className={styles.headingSub}>
-                {cnsBiologyData.headingSub}
-              </span>
-            </h2>
-            <p className={styles.lead}>{cnsBiologyData.lead}</p>
+      <video
+        poster={cnsBiologyData.poster}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        onLoadedData={() => setIsVideoLoaded(true)}
+        className={`${styles.backgroundAsset} ${isVideoLoaded ? styles.videoLoaded : ""}`}
+        aria-label="CNS and genetically driven biology molecular visualization"
+      >
+        <source src={cnsBiologyData.video} type="video/mp4" />
+      </video>
+      <div className={styles.blackOverlay} aria-hidden="true" />
 
-          </div>
-          <p className={styles.body}>{cnsBiologyData.body}</p>
-          <div className={styles.areasBlock}>
-            <h3 className={styles.areasLabel}>{cnsBiologyData.areasLabel}</h3>
-
-            <ol className={styles.questionsList}>
-              {cnsBiologyData.questions.map((question, index) => (
-                <li
-                  key={question.number}
-                  className={styles.questionItem}
-                  style={{ "--item-index": index } as CSSProperties}
-                >
-                  <span className={styles.questionNumber}>{question.number}</span>
-                  <p className={styles.questionText}>{question.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
+      <div className={styles.content}>
+        <div className={styles.infoTop}>
+          <p className={styles.eyebrow}>{cnsBiologyData.eyebrow}</p>
+          <h2 id="cns-biology-heading" className={styles.heading}>
+            <span className={styles.headingMain}>
+              {cnsBiologyData.headingMain}
+            </span>
+            <span className={styles.headingSub}>
+              {cnsBiologyData.headingSub}
+            </span>
+          </h2>
+          <p className={styles.lead}>{cnsBiologyData.lead}</p>
         </div>
 
-        <div className={styles.mediaCol}>
-          <div className={styles.imageFrame}>
-            <Image
-              src={cnsBiologyData.image}
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="(max-width: 899px) 100vw, 44vw"
-              className={`${styles.mediaAsset} ${isVideoLoaded ? styles.placeholderHidden : ""
-                }`}
-            />
-            <Image
-              src={cnsBiologyData.video}
-              alt="CNS and genetically driven biology molecular visualization"
-              fill
-              unoptimized
-              sizes="(max-width: 899px) 100vw, 44vw"
-              onLoad={() => setIsVideoLoaded(true)}
-              className={`${styles.mediaAsset} ${styles.videoAsset} ${isVideoLoaded ? styles.videoLoaded : ""
-                }`}
-            />
-          </div>
+        <p className={styles.body}>{cnsBiologyData.body}</p>
+
+        <div className={styles.areasBlock}>
+          <h3 className={styles.areasLabel}>{cnsBiologyData.areasLabel}</h3>
+          <ol className={styles.questionsList}>
+            {cnsBiologyData.questions.map((question, index) => (
+              <li
+                key={question.number}
+                className={styles.questionItem}
+                style={{ "--item-index": index } as CSSProperties}
+              >
+                <span className={styles.questionNumber}>{question.number}</span>
+                <p className={styles.questionText}>{question.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
+
+        <p className={styles.disclaimer}>{cnsBiologyData.disclaimer}</p>
       </div>
-
-
-      <p className={styles.disclaimer}>{cnsBiologyData.disclaimer}</p>
     </section>
   );
 }
