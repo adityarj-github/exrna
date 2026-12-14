@@ -283,7 +283,7 @@ export const researchPrinciplesData: ResearchPrinciplesData = {
     {
       title: "Deliberate disclosure",
       description:
-        "We describe our areas of research at a high level. Research-stage detail — including molecular designs, materials, methods and results — is not published.",
+        "We describe our areas of research at a high level. Research-stage detail ,  including molecular designs, materials, methods and results ,  is not published.",
     },
     {
       title: "Careful language",
@@ -325,7 +325,7 @@ export const microbialBiologyData: MicrobialBiologyData = {
   eyebrow: "Research area / 02",
   headingMain: "Microbial biology",
   headingSub: "as a research platform",
-  lead: "We study beneficial microbial systems and the molecules they produce as serious preclinical research — not as a consumer or wellness product.",
+  lead: "We study beneficial microbial systems and the molecules they produce as serious preclinical research,  not as a consumer or wellness product.",
   body: "Microbial communities are productive molecular systems. They generate a wide range of outputs, respond to their environment, and maintain organization across scales far larger than a single cell, which makes them a useful place to ask questions about molecular organization.\n\nOur work here is characterization and biological investigation at a research and preclinical stage.",
   poster: "/research-area-vdo-a2.webp",
   video: "/research-area-vdo-a2-pingpong.mp4",
