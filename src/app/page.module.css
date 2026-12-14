@@ -132,3 +132,16 @@
     gap: 4px;
   }
 }
+
+.researchPair {
+  background: white !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  padding: 2rem var(--gutter);
+}
+@media (max-width: 899px) {
+  .researchPair { grid-template-columns: 1fr; }
+}
+/* Transparent research row */
+.page .researchPair { background: transparent; }

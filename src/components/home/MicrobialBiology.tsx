@@ -7,7 +7,6 @@ import styles from "./MicrobialBiology.module.css";
 export function MicrobialBiology() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -51,20 +50,7 @@ export function MicrobialBiology() {
       data-in-view={isInView}
       aria-labelledby="microbial-biology-heading"
     >
-      <video
-        poster={microbialBiologyData.poster}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        onCanPlay={() => setIsVideoLoaded(true)}
-        className={`${styles.backgroundAsset} ${isVideoLoaded ? styles.videoLoaded : ""}`}
-        aria-label="Microbial biology molecular visualization"
-      >
-        <source src={microbialBiologyData.video} type="video/mp4" />
-      </video>
-      <div className={styles.blackOverlay} aria-hidden="true" />
+
 
       <div className={styles.content}>
         <div className={styles.infoTop}>

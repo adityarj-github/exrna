@@ -8,7 +8,7 @@ type Props = CnsCubeOptions & { className?: string; style?: CSSProperties; label
 export default function InteractiveCnsCube({
   theme='dark', color, accent, cubeColor, speed=0.28, helixSpeed=0.85,
   signalSpeed=0.8, radius=96, disturbance=65, autoRotate=true,
-  className, style, label='Animated cerebral network and genetic helix in a rotatable cube',
+  className, style, label='Interactive animated cerebral network and genetic helix',
 }: Props) {
   const ref=useRef<SVGSVGElement>(null);
   useEffect(()=>{

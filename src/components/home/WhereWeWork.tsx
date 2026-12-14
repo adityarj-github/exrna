@@ -14,6 +14,8 @@ const cubes = [
 ];
 
 const cubeProps = {
+  disturbance: 96,
+  autoRotate: true,
   theme: "light" as const,
   color: "#087c9e",
   accent: "#081A2B",
@@ -25,14 +27,6 @@ const cubeProps = {
   },
 };
 
-function CubePlaceholder() {
-  return (
-    <svg className={styles.cubePlaceholder} viewBox="0 0 160 150" aria-hidden="true">
-      <path d="m80 12 58 32v64l-58 32-58-32V44zM22 44l58 33 58-33M80 77v63" />
-      <path d="m51 60 29-16 29 16v32l-29 16-29-16z" />
-    </svg>
-  );
-}
 
 export function WhereWeWork() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,7 +79,7 @@ export function WhereWeWork() {
         </div>
       </div>
 
-      <div className={styles.cardsViewport}>
+      <div className={styles.cardsViewport} role="region" aria-label="Research areas" tabIndex={0}>
         <div className={styles.cardsTrack}>
           {whereWeWorkData.cards.map((card, index) => {
             const Cube = cubes[index] ?? cubes[0];
@@ -97,18 +91,26 @@ export function WhereWeWork() {
                 style={{ "--card-index": index } as CSSProperties}
               >
                 <div className={styles.cardContent}>
-                  <div className={styles.cardMeta}>
-                    <span className={styles.cardNumber}>{card.number}</span>
-                    <span className={styles.cardLabel}>{card.label}</span>
+                  <div className={styles.cardTop}>
+                    <div className={styles.cardHeading}>
+                      <div className={styles.cardMeta}>
+                        <span className={styles.cardNumber}>{card.number}</span>
+                        <span className={styles.cardLabel}>{card.label}</span>
+                      </div>
+                      <h3 className={styles.cardTitle}>{card.title}</h3>
+                    </div>
+
+                    <div className={styles.thumbnail}>
+                      {isInView ? <Cube {...cubeProps} className={styles.cubeSvg} /> : null}
+                    </div>
                   </div>
 
-                  <div className={styles.thumbnail}>
-                    {isInView ? <Cube {...cubeProps} className={styles.cubeSvg} /> : <CubePlaceholder />}
-                  </div>
-
-                  <div className={styles.cardBody}>
-                    <h3 className={styles.cardTitle}>{card.title}</h3>
+                  <div className={styles.cardBottom}>
                     <p className={styles.cardDescription}>{card.description}</p>
+                    <Link href={whereWeWorkData.cta.href} className={styles.cardReadMore}>
+                      <span>{whereWeWorkData.cta.label}</span>
+                      <span aria-hidden="true" className={styles.readMoreArrow}>→</span>
+                    </Link>
                   </div>
                 </div>
               </article>

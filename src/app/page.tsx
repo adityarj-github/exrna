@@ -15,8 +15,10 @@ export default function Home() {
       <About />
       <HowWeWork />
       <WhereWeWork />
-      <CnsBiology />
-      <MicrobialBiology />
+      <div className={styles.researchPair}>
+        <CnsBiology />
+        <MicrobialBiology />
+      </div>
       <Capabilities />
       <ResearchPrinciples />
     </div>

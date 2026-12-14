@@ -8,7 +8,7 @@ type Props = MicrobialCubeOptions & { className?: string; style?: CSSProperties;
 export default function InteractiveMicrobialCube({
   theme='dark', color, accent, cubeColor, speed=0.28, microbeSpeed=0.85,
   signalSpeed=0.8, radius=96, disturbance=65, autoRotate=true,
-  className, style, label='Animated microbial cells and flagella in a rotatable cube',
+  className, style, label='Interactive animated microbial cells and flagella',
 }: Props) {
   const ref=useRef<SVGSVGElement>(null);
   useEffect(()=>{

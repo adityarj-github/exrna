@@ -8,7 +8,7 @@ type Props = DnaCubeOptions & { className?: string; style?: CSSProperties; label
 export default function InteractiveDnaCube({
   theme='dark', color, accent, cubeColor, speed=0.28, helixSpeed=0.85,
   turns=3, radius=96, disturbance=78, autoRotate=true,
-  className, style, label='Animated DNA double helix inside a rotatable cube',
+  className, style, label='Interactive animated DNA double helix',
 }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   useEffect(() => {

@@ -232,3 +232,84 @@
     opacity: 0.88;
   }
 }
+
+/* exRNA paired research sections */
+.section {
+  min-width: 0;
+  min-height: auto;
+  padding: clamp(20px, 2.4vw, 44px);
+  border-radius: 24px;
+  align-items: flex-start;
+  /* Blend research image into card */
+  --research-fill: #e5f4fa;
+  background: var(--research-fill);
+  isolation: isolate;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom,
+      rgb(229 244 250 / 0) 60%,
+      rgb(229 244 250 / 0.12) 68%,
+      rgb(229 244 250 / 0.55) 80%,
+      var(--research-fill) 98%),
+    url("/ra2.png") center top / cover no-repeat;
+  color: #0b2438;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.section .infoTop { width: 100%; }
+.section .heading {
+  max-width: 54%;
+  overflow-wrap: anywhere;
+  min-height: 32cqw;
+}
+.section .content .headingMain { font-size: clamp(1.15rem, 4.6cqw, 3rem); }
+.section .content .headingSub { font-size: clamp(.95rem, 3cqw, 1.5rem); }
+@container (max-width: 400px) {
+  .section .heading { max-width: 100%; margin-top: 34cqw; }
+}
+.section .content { max-width: none; flex: 1; }
+.content .heading, .content .headingMain, .content .headingSub,
+.content .lead, .content .body { color: #0b2438; }
+.content .headingMain { font-size: clamp(1.65rem, 2.7vw, 3rem); }
+.content .eyebrow { color: #08627a; }
+.content .pointTitle, .content .pointDescription { color: #0b2438; }
+.content .researchPoint { border-color: #aacbd6; }
+
+/* Research card typography */
+.section .content,
+.section .content * {
+  color: #000;
+}
+
+.section .content .heading {
+  gap: 4px;
+}
+
+.section .content .headingSub {
+  padding-block: 0;
+}
+
+.section.inView .body {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section .content .body { opacity: 1; }
+}
+
+/* Research desktop heading height */
+@media (min-width: 900px) {
+  .section .content .heading {
+    min-height: 26cqw;
+  }
+}

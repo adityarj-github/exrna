@@ -7,7 +7,6 @@ import styles from "./CnsBiology.module.css";
 export function CnsBiology() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -51,20 +50,7 @@ export function CnsBiology() {
       data-in-view={isInView}
       aria-labelledby="cns-biology-heading"
     >
-      <video
-        poster={cnsBiologyData.poster}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        onLoadedData={() => setIsVideoLoaded(true)}
-        className={`${styles.backgroundAsset} ${isVideoLoaded ? styles.videoLoaded : ""}`}
-        aria-label="CNS and genetically driven biology molecular visualization"
-      >
-        <source src={cnsBiologyData.video} type="video/mp4" />
-      </video>
-      <div className={styles.blackOverlay} aria-hidden="true" />
+
 
       <div className={styles.content}>
         <div className={styles.infoTop}>
