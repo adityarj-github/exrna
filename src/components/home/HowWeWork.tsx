@@ -1,5 +1,6 @@
 "use client";
 
+import { useScrollReveal } from "../useScrollReveal";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { howWeWorkData } from "@/data";
@@ -44,41 +45,7 @@ export function HowWeWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -8% 0px",
-      }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(sectionRef, setIsInView);
 
   return (
     <section

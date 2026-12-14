@@ -1,9 +1,39 @@
+"use client";
+
+/* exRNA principles replay */
+import { useEffect as usePrinciplesEffect, useRef as usePrinciplesRef } from "react";
+import principlesGsap from "gsap";
+import { ScrollTrigger as PrinciplesTrigger } from "gsap/ScrollTrigger";
 import { researchPrinciplesData } from "@/data";
 import styles from "./ResearchPrinciples.module.css";
 
 export function ResearchPrinciples() {
+  const principlesRoot = usePrinciplesRef<HTMLElement>(null);
+  usePrinciplesEffect(() => {
+    const root = principlesRoot.current;
+    if (!root) return;
+    principlesGsap.registerPlugin(PrinciplesTrigger);
+    const media = principlesGsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const play = () => root.classList.add(styles.playPrinciples);
+      const reset = () => root.classList.remove(styles.playPrinciples);
+      const trigger = PrinciplesTrigger.create({
+        trigger: root,
+        start: "top bottom",
+        end: "bottom top",
+        onEnter: play,
+        onEnterBack: play,
+        onLeave: reset,
+        onLeaveBack: reset,
+      });
+      if (trigger.isActive) play();
+      return () => { trigger.kill(); reset(); };
+    });
+    return () => media.revert();
+  }, []);
+
   return (
-    <section
+    <section ref={principlesRoot}
       className={styles.section}
       aria-labelledby="research-principles-heading"
     >

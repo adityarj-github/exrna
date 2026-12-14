@@ -71,16 +71,21 @@
   border-radius: 2px;
 }
 
+/* About facts: separators between items on the same line */
 .facts {
+  --fact-gap: 2rem;
   width: 100%;
   margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px 0;
+  gap: 10px var(--fact-gap);
+  overflow-x: clip;
+  overflow-clip-margin: 5px;
 }
 
 .fact {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
@@ -88,9 +93,17 @@
 }
 
 .fact + .fact::before {
-  content: "·";
-  padding-inline: 12px;
-  color: rgba(8, 26, 43, 0.55);
+  content: "";
+  position: absolute;
+  inset-inline-end: 100%;
+  margin-inline-end: calc(var(--fact-gap) / 2 - 1.5px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(8, 26, 43, 0.55);
+  pointer-events: none;
 }
 
 .factLabel {

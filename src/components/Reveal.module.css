@@ -36,3 +36,5 @@
     transition: none;
   }
 }
+
+.reveal:not(.visible) { transition: none; }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useScrollReveal } from "../useScrollReveal";
+import { useRef, useState } from "react";
 import { microbialBiologyData } from "@/data";
 import styles from "./MicrobialBiology.module.css";
 
@@ -8,40 +9,7 @@ export function MicrobialBiology() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined"
-    ) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      {
-        rootMargin: "140px 0px",
-        threshold: 0.01,
-      }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(sectionRef, setIsInView);
 
   return (
     <section

@@ -1,7 +1,8 @@
 "use client";
 
+import { useScrollReveal } from "../useScrollReveal";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { capabilitiesData } from "@/data";
 import styles from "./Capabilities.module.css";
 
@@ -22,31 +23,7 @@ export function Capabilities() {
     });
   };
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined"
-    ) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "160px 0px", threshold: 0.01 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(sectionRef, setIsInView);
 
   return (
     <section

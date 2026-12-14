@@ -1,8 +1,9 @@
 "use client";
 
+import { useScrollReveal } from "../useScrollReveal";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { whereWeWorkData } from "@/data";
 import styles from "./WhereWeWork.module.css";
 
@@ -32,28 +33,8 @@ export function WhereWeWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isInView, setIsInView] = useState(false);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined"
-    ) {
-      const id = window.requestAnimationFrame(() => setIsInView(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsInView(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "160px 0px", threshold: 0.01 });
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  const [cubesMounted, setCubesMounted] = useState(false);
+  useScrollReveal(sectionRef, setIsInView, setCubesMounted);
 
   return (
     <section
@@ -101,7 +82,7 @@ export function WhereWeWork() {
                     </div>
 
                     <div className={styles.thumbnail}>
-                      {isInView ? <Cube {...cubeProps} className={styles.cubeSvg} /> : null}
+                      {cubesMounted ? <Cube {...cubeProps} className={styles.cubeSvg} /> : null}
                     </div>
                   </div>
 
