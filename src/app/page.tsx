@@ -1,3 +1,4 @@
+import { ResearchCTA } from "@/components/home/ResearchCTA";
 import { CnsBiology } from "@/components/home/CnsBiology";
 import { About } from "@/components/home/About";
 import { Capabilities } from "@/components/home/Capabilities";
@@ -21,6 +22,7 @@ export default function Home() {
       </div>
       <Capabilities />
       <ResearchPrinciples />
+      <ResearchCTA />
     </div>
   );
 }

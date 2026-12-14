@@ -1,0 +1,58 @@
+import Image from "next/image";
+import styles from "./SiteFooter.module.css";
+
+const site = ["Home", "Science", "Capabilities", "Company", "Careers", "Contact"];
+const legal = ["Privacy", "Terms", "Disclaimer"];
+
+function links(labels: string[]) {
+  return labels.map((label) => (
+    <li key={label}>
+      <a href={`https://exrna.com/${label === "Home" ? "index" : label.toLowerCase()}.html`}>
+        {label}
+      </a>
+    </li>
+  ));
+}
+
+export function SiteFooter() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.grid}>
+        <div className={styles.brand}>
+          <a className={styles.logo} href="/" aria-label="exRNA Therapeutics home">
+            <Image src="/exrna-logo-light.png" width={148} height={74} alt="exRNA Therapeutics" />
+          </a>
+          <p>A research-led biotechnology company working on RNA biology, oligonucleotide systems and microbial research.</p>
+          <address>
+            2nd Floor, Ashok Grande108, 3rd Main Road, 6th Cross,<br />
+            Opp to Elegant Fabrics, Ganganagar, Bengaluru, Bengaluru, Karnataka 560032, India
+          </address>
+        </div>
+        <nav aria-label="Footer site navigation">
+          <h2>Site</h2>
+          <ul>{links(site)}</ul>
+        </nav>
+        <div className={styles.contact}>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:admin@exrna.com">admin@exrna.com</a></li>
+            <li><a href="tel:+917488879209">+91 74888 79209</a></li>
+          </ul>
+        </div>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>{links(legal)}</ul>
+        </nav>
+      </div>
+      <p className={styles.notice}>
+        All work described on this site is at a research or preclinical stage. Nothing on this site is a medical claim, an offer, or a description of an approved product.
+      </p>
+      <div className={styles.bottom}>
+        <p>© 2026 exRNA Therapeutics. All rights reserved.</p>
+        <nav aria-label="Copyright and policies">
+          <ul>{links(legal)}</ul>
+        </nav>
+      </div>
+    </footer>
+  );
+}
