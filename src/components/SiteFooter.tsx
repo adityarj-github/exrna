@@ -1,7 +1,8 @@
 import Image from "next/image";
 import styles from "./SiteFooter.module.css";
 
-const site = ["Home", "Science", "Capabilities", "Company", "Careers", "Contact"];
+const explore = ["Home", "Science", "Capabilities"];
+const company = ["Company", "Careers", "Contact"];
 const legal = ["Privacy", "Terms", "Disclaimer"];
 
 function links(labels: string[]) {
@@ -28,9 +29,13 @@ export function SiteFooter() {
             Opp to Elegant Fabrics, Ganganagar, Bengaluru, Bengaluru, Karnataka 560032, India
           </address>
         </div>
-        <nav aria-label="Footer site navigation">
-          <h2>Site</h2>
-          <ul>{links(site)}</ul>
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          <ul>{links(explore)}</ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>{links(company)}</ul>
         </nav>
         <div className={styles.contact}>
           <h2>Contact</h2>
@@ -39,10 +44,6 @@ export function SiteFooter() {
             <li><a href="tel:+917488879209">+91 74888 79209</a></li>
           </ul>
         </div>
-        <nav aria-label="Legal">
-          <h2>Legal</h2>
-          <ul>{links(legal)}</ul>
-        </nav>
       </div>
       <p className={styles.notice}>
         All work described on this site is at a research or preclinical stage. Nothing on this site is a medical claim, an offer, or a description of an approved product.
