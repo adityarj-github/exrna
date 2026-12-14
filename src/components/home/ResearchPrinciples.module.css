@@ -1,21 +1,53 @@
+/* Responsive research principles background */
 .section {
+  position: relative;
+  isolation: isolate;
   width: 100%;
+  box-sizing: border-box;
+  background-color: #e5f4fa;
+  color: #081a2b;
   padding: clamp(4rem, 9vh, 7rem) var(--gutter);
-  background-color: #f5e9e2;
-  color: var(--primary-bg);
-}
-
-.layout {
-  width: 100%;
+  min-height: 43vw;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
   align-items: center;
-  gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-.content {
-  max-width: 760px;
+.section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  margin: auto;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  height: auto;
+  max-height: 100%;
+  background: url("/pricincipleD.png") center / contain no-repeat;
+  mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
 }
+
+.layout { width: 100%; min-width: 0; }
+.content { width: 54%; max-width: 760px; }
+
+@media (max-width: 899px) {
+  .section {
+    padding-top: calc(69vw + 1rem);
+    padding-bottom: 3rem;
+    align-items: start;
+  }
+  .section::before {
+    inset: 0 0 auto;
+    transform: none;
+    margin: 0;
+    aspect-ratio: 9 / 16;
+    background: url("/pricincipleM.png") top center / 100% auto no-repeat;
+    mask-image: linear-gradient(black 45%, transparent 98%);
+  }
+  .content { width: 100%; max-width: none; }
+}
+
 
 .eyebrow {
   margin-bottom: 12px;
@@ -61,28 +93,7 @@
   line-height: 1.6;
 }
 
-.imageFrame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-}
 
-.image {
-  object-fit: contain;
-  object-position: center;
-}
-
-@media (max-width: 899px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .imageFrame {
-    aspect-ratio: 16 / 10;
-  }
-}
 
 @media (max-width: 480px) {
   .heading {

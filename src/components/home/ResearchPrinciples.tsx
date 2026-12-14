@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { researchPrinciplesData } from "@/data";
 import styles from "./ResearchPrinciples.module.css";
 
@@ -27,17 +26,6 @@ export function ResearchPrinciples() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className={styles.imageFrame}>
-          <Image
-            src={researchPrinciplesData.image}
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="(max-width: 899px) 100vw, 42vw"
-            className={styles.image}
-          />
         </div>
       </div>
     </section>
