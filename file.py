@@ -1,45 +1,142 @@
-"""Run from the exRNA root after science_cns.py."""
+"""Add the capabilities introduction and shared contact section to /science."""
 from pathlib import Path
 import re, shutil, tempfile
-root=Path('src/app/science')
-files=[root/n for n in ('ScienceCns.tsx','ScienceCns.module.css','neuralEngine.js')]
-if not all(p.is_file() for p in files):
-    raise SystemExit('Run from the project root after installing science_cns.py.')
-tsx,css,js=[p.read_text(encoding='utf8') for p in files]
-if 'float crest=' in js and 'styles.paragraphs' in tsx and 'justify-content: space-between' in css:
-    print('Already updated.')
+base=Path("src/app/science")
+page=base/"page.tsx"
+home=Path("src/components/home")
+cta=home/"ResearchCTA.tsx"
+css=home/"ResearchCTA.module.css"
+if not all(p.is_file() for p in (page,cta,css,Path("src/components/PageMotion.tsx"))):
+    raise SystemExit("Run from the exRNA project root with the Science page and homepage ResearchCTA installed.")
+s,t,c=[p.read_text(encoding="utf8") for p in (page,cta,css)]
+def swap(text,old,new):
+    if text.count(old)!=1:
+        raise SystemExit(f"Unexpected component markup near {old[:42]}. No changes written.")
+    return text.replace(old,new)
+
+if "type ResearchCTAProps" not in t:
+    t=swap(t,"export function ResearchCTA() {",'''type ResearchCTAProps = {
+  heading?: string;
+  description?: string;
+  actions?: readonly { label: string; href: string }[];
+};
+
+export function ResearchCTA({ heading, description, actions }: ResearchCTAProps) {''')
+    for prop,cls in [('heading','title'),('description','description')]:
+        pattern=r'(className=\{styles\.'+cls+r'\}>)([^<{}]+)(</)'
+        t,n=re.subn(pattern,lambda m:m[1]+'{'+prop+' ?? "'+m[2].strip().replace('"','\\"')+'"}'+m[3],t)
+        if n!=1: raise SystemExit("Unexpected CTA content. No changes written.")
+    match=re.search(r'(<Reveal[^>]*className=\{styles.actions\}>)(.*?)(</Reveal>)',t,re.S)
+    if not match or '<a ' not in match[2]: raise SystemExit("Unexpected homepage buttons. No edits made.")
+    original='\n'.join('    '+line for line in match[2].splitlines() if line.strip())
+    t=t[:match.start()]+'''<Reveal delay={120} className={actions ? styles.customActions : styles.actions}>
+          {actions ? actions.map(({ href, label }, index) => (
+            <a key={href} href={href} className={index === 0 ? styles.primary : undefined}>
+              {label}
+            </a>
+          )) : (
+            <>
+'''+original+'''
+            </>
+          )}
+        </Reveal>'''+t[match.end():]
+if '.customActions {' not in c:
+    c+='''
+
+.customActions {
+  composes: actions;
+}
+
+@media (max-width: 540px) {
+  .customActions a { grid-column: 1 / -1; }
+}
+'''
+if '<ScienceCapabilities />' not in s:
+    if 'ResearchCTA' in s or 'ScienceCapabilities' in s:
+        raise SystemExit("Existing Science CTA found. No changes written.")
+    s=swap(s,'<ScienceMicrobial />','''<ScienceMicrobial />
+      <ScienceCapabilities />
+      <ResearchCTA
+        heading="Questions about the research"
+        description="If you are a researcher, prospective collaborator or student with a question about our areas of work, we are glad to hear from you."
+        actions={[
+          { label: "Email us", href: "mailto:admin@exrna.com" },
+          { label: "Contact details", href: "https://exrna.com/contact.html" },
+        ]}
+      />''')
+    i=s.index("import ")
+    s=s[:i]+'''import { ResearchCTA } from "@/components/home/ResearchCTA";
+import { ScienceCapabilities } from "./ScienceCapabilities";
+'''+s[i:]
+component='''import { PageMotion } from "@/components/PageMotion";
+import styles from "./ScienceCapabilities.module.css";
+
+export function ScienceCapabilities() {
+  return (
+    <section className={styles.section} aria-labelledby="science-capabilities">
+      <PageMotion>
+        <h2 id="science-capabilities" data-reveal="0">How this work is carried out</h2>
+        <p data-reveal="70">
+          Research questions only become useful when there is a way to answer them carefully.
+          Our capabilities page describes the kinds of work we are set up to do, including
+          computational analysis, molecular characterization, cell-based research,
+          research-stage evaluation, and the documentation that holds them together.
+        </p>
+        <div data-reveal="120">
+          <a href="https://exrna.com/capabilities.html">See our capabilities</a>
+        </div>
+      </PageMotion>
+    </section>
+  );
+}
+'''
+styles='''.section {
+  padding: clamp(3rem, 5vw, 6rem) var(--gutter) 0;
+  background: white;
+  color: var(--primary-bg);
+}
+.section h2 {
+  font-size: clamp(1.65rem, 2.65vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  margin-bottom: clamp(1.2rem, 2vw, 2rem);
+}
+.section p {
+  font-size: clamp(1rem, 1.17vw, 1.32rem);
+  line-height: 1.68;
+  margin-bottom: 1.65rem;
+}
+.section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 999px;
+  padding: .75rem 1.5rem;
+  font-size: .95rem;
+  font-weight: 600;
+  background: var(--primary-bg);
+  color: white;
+  transition: background-color .2s, color .2s;
+}
+.section a:hover {
+  background: var(--primary);
+  color: var(--primary-bg);
+}
+.section a:focus-visible { outline: 3px solid #007673; outline-offset: 3px; }
+'''
+changes={}
+for p,data in [(base/"ScienceCapabilities.tsx",component),(base/"ScienceCapabilities.module.css",styles),(css,c),(cta,t),(page,s)]:
+    if p.exists():
+        if p.read_text(encoding='utf8')==data: continue
+        if p not in (page,cta,css): raise SystemExit(f"Custom file at {p}. No changes made.")
+    changes[p]=data
+if not changes:
+    print("Already installed.")
     raise SystemExit(0)
-def sub(text,pattern,replacement):
-    result,n=re.subn(pattern,replacement,text,flags=re.S)
-    if n!=1: raise SystemExit('Unexpected CNS component version. No changes written.')
-    return result
-tsx=re.sub(r'\n[ \t]*<figcaption>.*?</figcaption>','',tsx,flags=re.S)
-tsx=sub(tsx,r'        <p data-reveal="70">.*?</p>\s*<p data-reveal="120">.*?</p>',
-    lambda m:'        <div className={styles.paragraphs}>\n'+'\n'.join('  '+line for line in m[0].splitlines())+'\n        </div>')
-css=re.sub(r'\.figure figcaption\s*\{[^}]*\}\s*','',css)
-css=sub(css,r'  margin-bottom: clamp\(1.2rem, 2vw, 2rem\);','''  margin: 0;
-}
-.section > div {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(1.25rem, 2.2vw, 2.5rem);
-}
-.paragraphs {
-  width: 100%;''')
-js=sub(js,r'autoMotion:false, gatherDuration:', 'autoMotion:true, drift:0.016, gatherDuration:')
-js=sub(js,r'  float phase=uTime.*?  float gather=1\.-pow\(1\.-clamp\(uGather,0\.,1\.\),3\.\);','''  float gather=1.-pow(1.-clamp(uGather,0.,1.),3.);
-  // A coherent wave travels along the strand. Keep the edges anchored.
-  vec2 uv=vec2(p.x*uFit.x,p.y*uFit.y);
-  float edge=1.-smoothstep(.83,1.,max(abs(uv.x),abs(uv.y)));
-  float phase=4.3*p.x+2.1*p.y-2.05*uTime;
-  float crest=sin(phase)+.3*sin(phase*1.63+.75*uTime);
-  float amplitude=uDrift*edge*smoothstep(.5,1.,uGather)*(.95+.24*p.z);
-  p.xy+=amplitude*(vec2(-.37,.93)*crest+vec2(.13,.07)*cos(phase));''')
-js=sub(js,r'        two\("uAngles",[^;]+;', '        two("uAngles", 0, 0);')
-backup=Path(tempfile.mkdtemp(prefix='exrna-cns-wave-'))
-for p in files: shutil.copy2(p,backup/p.name)
-print('Backup:',backup)
-for p,s in zip(files,(tsx,css,js)): p.write_text(s,encoding='utf8')
-print('Updated CNS layout and particle motion.')
+backup=Path(tempfile.mkdtemp(prefix="science-contact-"))
+for p in changes:
+    if p.exists(): shutil.copy2(p,backup/p.name)
+print("Backup:",backup)
+for p,data in changes.items():
+    p.write_text(data,encoding="utf8")
+    print("Updated",p)

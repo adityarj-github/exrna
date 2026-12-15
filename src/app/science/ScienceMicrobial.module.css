@@ -1,0 +1,87 @@
+.section {
+  --veil: .84;
+  background-color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3rem, 5vw, 6rem) var(--gutter);
+  color: var(--primary-bg);
+  scroll-margin-top: 5rem;
+}
+
+.section h2 {
+  font-size: clamp(1.65rem, 2.65vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  margin-bottom: clamp(1.2rem, 2vw, 2rem);
+}
+
+.copy p {
+  font-size: clamp(1rem, 1.17vw, 1.32rem);
+  line-height: 1.68;
+}
+
+.copy p + p { margin-top: 1.1em; }
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 5rem);
+  margin-top: clamp(2rem, 3.5vw, 4rem);
+}
+
+.points h3 {
+  margin-bottom: .65rem;
+  font-weight: 600;
+  font-size: clamp(1.16rem, 1.42vw, 1.72rem);
+  line-height: 1.22;
+  letter-spacing: -.03em;
+}
+
+.points p {
+  font-size: clamp(1rem, 1.05vw, 1.18rem);
+  line-height: 1.64;
+}
+
+@media (max-width: 720px) {
+  .section { --veil: .88; }
+  .points { grid-template-columns: minmax(0, 1fr); }
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / var(--veil));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.parallax {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.floatingImage {
+  position: absolute;
+  inset: 0;
+  background: url("/science-microbial.png") center / cover no-repeat;
+}
+
+@keyframes microbialFloat {
+  0%, 100% { transform: translate3d(-0.8%, -6px, 0); }
+  50% { transform: translate3d(0.8%, 6px, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .parallax { inset: -10% 0; }
+  .floatingImage {
+    inset: -8px -2%;
+    animation: microbialFloat 11s ease-in-out infinite paused;
+  }
+  .parallax[data-floating="true"] .floatingImage {
+    animation-play-state: running;
+  }
+}
