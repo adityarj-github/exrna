@@ -2,7 +2,8 @@
   overflow: hidden;
   position: relative;
   isolation: isolate;
-  min-height: 50vh;
+  height: 50vh;
+  min-height: 500px;
   display: grid;
   align-items: end;
   padding: 4.75rem var(--gutter) clamp(1.5rem, 4vh, 3rem);
