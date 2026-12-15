@@ -1,0 +1,21 @@
+.question {
+  padding: clamp(1rem, 2vw, 2.5rem) var(--gutter) clamp(3rem, 6vw, 7rem);
+  background: white;
+  color: var(--primary-bg);
+}
+
+.question h2 {
+  font-size: clamp(1.85rem, 3.1vw, 3.8rem);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  margin-bottom: clamp(1.2rem, 2vw, 2rem);
+}
+
+.question p {
+  font-size: clamp(1rem, 1.17vw, 1.32rem);
+  line-height: 1.68;
+}
+
+.question p + p {
+  margin-top: 1.1em;
+}

@@ -7,11 +7,11 @@ import { useRef, useState, type CSSProperties } from "react";
 import { whereWeWorkData } from "@/data";
 import styles from "./WhereWeWork.module.css";
 
-// Keep the expensive SVG animation code out of the initial page bundle.
+// Load the shared particle renderer on demand.
 const cubes = [
-  dynamic(() => import("./cubes/InteractiveDnaCube"), { ssr: false }),
-  dynamic(() => import("./cubes/InteractiveCnsCube"), { ssr: false }),
-  dynamic(() => import("./cubes/InteractiveMicrobialCube"), { ssr: false }),
+  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Dna), { ssr: false }),
+  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Cns), { ssr: false }),
+  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Microbial), { ssr: false }),
 ];
 
 const cubeProps = {

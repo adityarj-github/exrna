@@ -1,5 +1,6 @@
 "use client";
 
+import { GatherHelix } from "./GatherHelix";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,6 +101,7 @@ export function Hero() {
           sizes="100vw"
           className={styles.bgImage}
         />
+        <GatherHelix />
       </div>
       <div className={styles.overlay} aria-hidden="true" />
 

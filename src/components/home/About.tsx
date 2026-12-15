@@ -25,7 +25,7 @@ export function About() {
           ))}
         </dl>
         <a className={styles.companyLink} href={companyData.aboutHref}>
-          More about the company <span aria-hidden="true">→</span>
+          Know more <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

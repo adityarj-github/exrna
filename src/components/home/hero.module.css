@@ -327,3 +327,14 @@
     transition: none;
   }
 }
+/* Helix first */
+@media (prefers-reduced-motion: no-preference) {
+  .bgImage {
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(.22,.61,.36,1);
+  }
+  .bgImage[data-helix-ready="true"] { opacity: 1; }
+}
+@media (scripting: none) {
+  .bgImage { opacity: 1; }
+}
