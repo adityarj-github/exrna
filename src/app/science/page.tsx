@@ -21,8 +21,8 @@ export default function SciencePage() {
   return (
     <main>
       <PageHero
-        backgroundImage="/hero.webp"
-        imagePosition="center 48%"
+        backgroundImage="/science-hero.png"
+        imagePosition="62% 48%"
         heading="Working at the RNA layer"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Science" }]}
         description={description}
