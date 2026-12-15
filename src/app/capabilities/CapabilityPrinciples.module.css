@@ -90,3 +90,36 @@
     .card { grid-row: span 2; grid-template-rows: subgrid; }
   }
 }
+
+/* exRNA: desktop heading spacing */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.875rem, 1.25vw, 1.75rem);
+  }
+  .card {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1rem, 1.4vw, 2rem);
+    gap: clamp(2.5rem, 4vw, 5rem);
+    background-size: 72% auto;
+  }
+  .card::before {
+    background: linear-gradient(to right, #e3f4fa 28%, transparent 56%),
+                linear-gradient(transparent 5cqw, #e3f4fa 10cqw);
+  }
+  .card h3 {
+    width: 66%;
+    min-height: 0;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(1.0625rem, 1.38vw, 1.875rem);
+  }
+  .card p {
+    margin: 0;
+    font-size: clamp(1rem, .95vw, 1.125rem);
+    line-height: 1.55;
+  }
+}

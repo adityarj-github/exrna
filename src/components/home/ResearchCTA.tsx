@@ -3,12 +3,13 @@ import { Reveal } from "@/components/Reveal";
 import styles from "./ResearchCTA.module.css";
 
 type ResearchCTAProps = {
+  label?: string;
   heading?: string;
   description?: string;
   actions?: readonly { label: string; href: string }[];
 };
 
-export function ResearchCTA({ heading, description, actions }: ResearchCTAProps) {
+export function ResearchCTA({ label, heading, description, actions }: ResearchCTAProps) {
   return (
     <section className={styles.section} aria-labelledby="research-cta-title">
       <Reveal variant="left" className={styles.frame}>
@@ -23,6 +24,7 @@ export function ResearchCTA({ heading, description, actions }: ResearchCTAProps)
       </Reveal>
       <div className={styles.copy}>
         <Reveal>
+          {label && <p className={styles.contactLabel}>{label}</p>}
           <h2 id="research-cta-title" className={styles.title}>{heading ?? "Advancing research through molecular precision."}</h2>
           <p className={styles.description}>{description ?? "Read the science, talk to the company, or look at how we work."}</p>
         </Reveal>

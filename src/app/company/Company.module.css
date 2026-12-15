@@ -1,0 +1,109 @@
+.body {
+  margin: 0 var(--gutter, 4vw) clamp(3rem, 6vw, 7rem);
+  color: var(--primary-bg, #092538);
+  font-size: clamp(1rem, 1.15vw, 1.28rem);
+  line-height: 1.65;
+}
+.body h2, .body h3 {
+  margin: 0 0 1.2rem;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.body h2 { font-size: clamp(1.65rem, 2.65vw, 3.25rem); }
+.body h3 { font-size: clamp(1.4rem, 2vw, 2.45rem); }
+.body p { margin: 0; }
+.body p + p { margin-top: 1em; }
+.body a {
+  color: #006575;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.body a:hover { color: #003942; }
+.panel {
+  margin-block: clamp(2rem, 4vw, 5rem);
+}
+.facts {
+  display: grid;
+  grid-template-columns: .65fr 2.1fr 1.65fr 1.1fr 1.25fr;
+  gap: clamp(1.25rem, 2vw, 3rem);
+  margin: 0;
+  font-size: clamp(1rem, 1.04vw, 1.16rem);
+  line-height: 1.5;
+}
+.facts > div { border-top: 1px solid #b7d3db; padding-top: 1rem; min-width: 0; }
+.facts dt { color: #006575; font-size: .9rem; margin-bottom: .45rem; }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 1150px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* Company details layout */
+.detailsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(21rem, 1fr);
+  gap: clamp(1.5rem, 3vw, 4rem);
+  align-items: center;
+}
+.building {
+  margin: 0;
+  min-width: 0;
+}
+.buildingImage {
+  aspect-ratio: 1;
+  border-radius: clamp(1rem, 1.5vw, 1.65rem);
+  background: white url('/company-building.webp') center / contain no-repeat;
+}
+.building figcaption {
+  margin-top: .5rem;
+  font-size: .82rem;
+  color: #46636a;
+}
+.detailsLayout .facts {
+  position: static;
+  display: block;
+  border: 1px solid #c6dfe5;
+  background: #f2f9fb;
+  padding: clamp(1.25rem, 2.3vw, 3rem);
+  border-radius: clamp(1rem, 1.5vw, 1.65rem);
+  margin: 0;
+}
+.detailsLayout .facts > div:first-child { border: 0; padding: 0; }
+.detailsLayout .facts > div + div {
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.detailsLayout dt { margin-bottom: .22rem; }
+@media (max-width: 800px) {
+  .detailsLayout { grid-template-columns: minmax(0, 1fr); }
+  .detailsLayout .facts { grid-row: 1; }
+}
+
+/* Company static sidebar */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 5rem);
+}
+.body .panel { margin-bottom: 0; }
+.body .facts {
+  position: static;
+  display: block;
+  margin: 0;
+  padding: clamp(1.35rem, 2.2vw, 2.75rem);
+  background: #e5f4fa;
+  border-radius: clamp(1.1rem, 1.5vw, 1.65rem);
+  box-shadow: none;
+}
+.body .facts, .body .facts > div { border: 0; }
+.body .facts > div { padding: 0; }
+.body .facts > div + div { margin-top: 1.35rem; }
+.body .facts dt { margin-bottom: .2rem; }
+@media (max-width: 900px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+}
