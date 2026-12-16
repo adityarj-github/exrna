@@ -37,6 +37,16 @@ export function SiteFooter() {
           <h2>Company</h2>
           <ul>{links(company)}</ul>
         </nav>
+        <nav aria-label="Research">
+          <h2>Research</h2>
+          <ul>
+            <li><a href="/company#researchers">Researchers</a></li>
+            <li><a href="/company/researchers/vivek-kumar-dwivedi">Dr. Vivek Kumar Dwivedi</a></li>
+            <li><a href="/company/researchers/md-zeyaullah">Md Zeyaullah</a></li>
+            <li><a href="/company/researchers/rohit-kumar">Dr. Rohit Kumar</a></li>
+            
+          </ul>
+        </nav>
         <div className={styles.contact}>
           <h2>Contact</h2>
           <ul>

@@ -1,0 +1,122 @@
+.section {
+  padding: 50px var(--gutter,4vw) clamp(2rem,5vw,5rem);
+  scroll-margin-top: 7rem;
+  color: #081a2b;
+  background: #fff;
+  line-height: 1.6;
+}
+.section h2 { font-size: clamp(1.5rem,2.2vw,3rem); line-height: 1.15; letter-spacing: -.035em; }
+.intro { margin-top: 1.2rem; font-size: clamp(1rem,1.15vw,1.25rem); }
+.cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  gap: clamp(1rem,1.8vw,2rem);
+  margin-top: 2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #e5f4fa;
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem,2.5vw,3rem) clamp(1rem,2vw,2rem);
+  text-align: center;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#c5eeeb,#abd9e4);
+  color: #084c58;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+.art img { object-fit: cover; object-position: center 30%; }
+.card h3 { font-size: 1rem; font-weight: 700; margin: 1.1rem 0 .35rem; line-height: 1.35; }
+.card p { font-size: .96rem; color: #344f5d; margin-bottom: .45rem; }
+.action, .records a { color: #00616a; font-weight: 600; text-decoration: none; }
+.action { display: inline-block; margin-top: 1.25rem; }
+.card .action { margin-top: auto; padding-top: 1rem; }
+.action:hover, .records a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.identity, .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.tags { list-style: none; margin-top: 1.25rem; gap: .6rem; }
+.tags li { background: #e5f4fa; border-radius: 2rem; padding: .4rem 1rem; }
+.records { list-style: none; margin-top: 1.75rem; display: grid; gap: 1.7rem; }
+.records a { font-size: clamp(1.05rem,1.3vw,1.45rem); }
+.records p { color: #395360; margin-top: .25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .art img { transition: transform .4s ease; }
+  .card:hover img { transform: scale(1.05); }
+}
+@media (max-width: 760px) {
+  .cards { grid-auto-columns: min(84%,22rem); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 1rem; }
+  .card { scroll-snap-align: start; }
+  .identity { flex-direction: column; text-align: center; }
+}
+
+/* Stacked researcher rows */
+.rows { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  min-width: 0;
+}
+.copy { min-width: 0; }
+.copy h3 { margin: 0; font-weight: 700; font-size: 1rem; line-height: 1.35; }
+.copy p {
+  margin: .32rem 0 .55rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: .95rem;
+  line-height: 1.5;
+  max-height: 3em;
+  color: #344f5d;
+}
+.profileLink { color: #00616a; font-weight: 600; text-decoration: none; }
+.profileLink:hover { text-decoration: underline; text-underline-offset: .22rem; }
+.layout {
+  margin: 0 var(--gutter, 4vw) clamp(3rem,6vw,7rem);
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(22rem,1fr);
+  align-items: start;
+  gap: clamp(2rem,4vw,5rem);
+  color: #081a2b;
+  line-height: 1.6;
+}
+.biography, .sidebar, .related, .publications { min-width: 0; overflow-wrap: anywhere; }
+.biography h2 { font-size: clamp(1.55rem,2.5vw,3rem); line-height: 1.15; }
+.sidebar { display: grid; gap: 2rem; }
+.sidebar h2 { margin: 0; font-size: clamp(1.2rem,1.55vw,1.65rem); line-height: 1.2; }
+.publications > section { margin: 0; scroll-margin-top: 7rem; font-size: 1rem; }
+.sidebar .row { gap: 1rem; }
+.rows .art { width: 100px; height: 100px; flex: none; border-radius: 50%; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 480px) {
+  .rows .art { width: 74px; height: 74px; font-size: 1.25rem; }
+  .rows .row { gap: .8rem; }
+}
+
+/* Company profile grid */
+.related .rows, .section .rows { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  .section .rows {
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: clamp(1.5rem, 3vw, 4rem);
+    align-items: start;
+  }
+  .section .row { gap: clamp(.85rem, 1.25vw, 1.5rem); align-items: flex-start; }
+  .section .copy p { min-height: 3em; }
+}

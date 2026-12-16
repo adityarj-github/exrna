@@ -1,0 +1,35 @@
+.history { margin-top: 1.5rem; font-size: clamp(1rem,1.1vw,1.2rem); line-height: 1.7; }
+.history p + p { margin-top: 1rem; }
+.history h3 { margin: 2rem 0 .8rem; font-size: clamp(1.25rem,1.75vw,2rem); line-height: 1.25; }
+.history ul, .history ol { padding-inline-start: 1.5rem; }
+.history li + li { margin-top: .75rem; }
+.history section { scroll-margin-top: 7rem; }
+.history summary span, .history a { color: #00616a; }
+.history a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Publication year accordion */
+.history details { margin: 0; background: transparent; }
+.history details + details { border-top: 1px solid #cedcdf; }
+.history summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 700;
+  list-style: none;
+}
+.history summary::-webkit-details-marker { display: none; }
+.history summary::after {
+  content: "";
+  margin-left: auto;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+.history details[open] > summary::after { background-size: 100% 2px, 0 0; }
+.history summary:hover, .history details[open] > summary { color: #00616a; }
+.history summary:focus-visible { outline: 2px solid #00616a; outline-offset: 2px; }
+.history details ol { padding: 0 0 1.25rem 1.6rem; }

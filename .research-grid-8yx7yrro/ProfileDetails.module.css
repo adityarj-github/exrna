@@ -1,0 +1,11 @@
+.history { margin-top: 1.5rem; font-size: clamp(1rem,1.1vw,1.2rem); line-height: 1.7; }
+.history p + p { margin-top: 1rem; }
+.history h3 { margin: 2rem 0 .8rem; font-size: clamp(1.25rem,1.75vw,2rem); line-height: 1.25; }
+.history ul, .history ol { padding-inline-start: 1.5rem; }
+.history li + li { margin-top: .75rem; }
+.history section { scroll-margin-top: 7rem; }
+.history details { background: #edf7fa; border-radius: 1rem; margin-top: .75rem; }
+.history summary { cursor: pointer; padding: .9rem 1.25rem; font-weight: 700; }
+.history summary span, .history a { color: #00616a; }
+.history ol { padding: 0 1.5rem 1.5rem 2.8rem; }
+.history a { text-decoration: underline; text-underline-offset: .2em; }

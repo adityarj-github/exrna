@@ -1,3 +1,4 @@
+import { ResearchPeople } from "@/components/researchers/Researchers";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PageMotion } from "@/components/PageMotion";
@@ -61,6 +62,7 @@ export default function CompanyPage() {
           </dl>
         </div>
       </PageMotion>
+    <ResearchPeople detailed />
     </main>
   );
 }

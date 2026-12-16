@@ -22,6 +22,7 @@ export default function Home() {
       </div>
       <Capabilities />
       <ResearchPrinciples />
+      
       <ResearchCTA />
     </div>
   );
