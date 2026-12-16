@@ -342,6 +342,7 @@ export function mountGatherCloud(canvas, options = {}) {
     const host = canvas.parentElement.parentElement;
     const fromImage = [sample0,sample1,sample2][options.index];
     const abort = new AbortController();
+    let gathered = false;
     let dead = false, frame = 0, elapsed = 0, last = 0, ready = false, visible = true;
     const limit = Math.round(clamp(finite(options.maxPoints, 262144), 2000, 1000000));
     const mobileLimit = Math.round(clamp(finite(options.mobilePoints, 90000), 1000, limit));
@@ -446,6 +447,10 @@ export function mountGatherCloud(canvas, options = {}) {
         two("uPointer", pointer.x, pointer.y);
         two("uAngles", reduced || options.alignToImage ? 0 : (auto ? Math.sin(t * .32) * .09 : 0), reduced || options.alignToImage ? 0 : (auto ? Math.sin(t * .27 + .8) * .055 : 0));
         gl.drawArrays(gl.POINTS, 0, count);
+        if (!gathered && (reduced || elapsed >= duration)) {
+            gathered = true;
+            options.onGathered?.();
+        }
         gl.bindVertexArray(null);
         const settling = elapsed < duration + .15 || pointer.hover > .005 || burst > .005;
         if (!reduced && (auto || settling || pointer.active))
