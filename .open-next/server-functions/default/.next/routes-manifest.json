@@ -12,6 +12,60 @@
       "priority": true,
       "statusCode": 308,
       "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/index\\.html(?:/)?$"
+    },
+    {
+      "source": "/science.html",
+      "destination": "/science",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/science\\.html(?:/)?$"
+    },
+    {
+      "source": "/capabilities.html",
+      "destination": "/capabilities",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/capabilities\\.html(?:/)?$"
+    },
+    {
+      "source": "/company.html",
+      "destination": "/company",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/company\\.html(?:/)?$"
+    },
+    {
+      "source": "/careers.html",
+      "destination": "/careers",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/careers\\.html(?:/)?$"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/contact\\.html(?:/)?$"
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/privacy\\.html(?:/)?$"
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/terms\\.html(?:/)?$"
+    },
+    {
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/disclaimer\\.html(?:/)?$"
     }
   ],
   "headers": [],

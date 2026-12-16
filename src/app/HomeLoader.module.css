@@ -1,0 +1,337 @@
+.screen {
+  position:fixed; inset:0; z-index:2147483600;
+  display:grid; place-items:center; background:var(--primary-bg,#081a2b);
+  color:white; touch-action:none; overflow:hidden;
+  animation:safety .3s ease 10s forwards;
+}
+.screen[data-done="true"] {
+  pointer-events:none;
+  animation:depart .45s ease forwards;
+}
+.mark { text-align:center; width:min(56vw,196px); }
+
+.loadingText {
+  margin-top:22px;
+  color:#cef5f4;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:.055em;
+}
+@media (prefers-reduced-motion:reduce) {
+  .screen[data-done="true"] {display:none}
+}
+@keyframes depart { from {opacity:1} to {opacity:0;visibility:hidden} }
+@keyframes safety { to {opacity:0; visibility:hidden; pointer-events:none} }
+@media (scripting:none) { .screen {display:none} }
+
+.mark .logo { position:relative; width:100%; aspect-ratio:2/1; }
+.wordmark,.rays { position:absolute; inset:0; width:100%; height:100%; }
+.wordmark {
+  background:url("/exrna-logo-light.png") center / 100% 100% no-repeat;
+  clip-path:polygon(21% 42%,100% 42%,100% 100%,20% 100%,20% 80%,21% 80%);
+}
+.rays { fill:#f7f6f2; overflow:visible; }
+.connector { stroke:#f7f6f2; stroke-width:2.65; stroke-dasharray:.22 .08 .4 .08 .22 1; }
+
+@media (prefers-reduced-motion:reduce) {
+  .rays {display:none}
+  .wordmark {clip-path:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .screen[data-done="true"] .rays * { animation:none !important; }
+  .rays g:nth-child(1) .seed {animation:seed0 2.1s linear infinite both;}
+  .rays g:nth-child(1) .connector {animation:connector0 2.1s linear infinite both;}
+  .rays g:nth-child(1) .tip {animation:tip0 2.1s linear infinite both;}
+  .rays g:nth-child(2) .seed {animation:seed1 2.1s linear infinite both;}
+  .rays g:nth-child(2) .connector {animation:connector1 2.1s linear infinite both;}
+  .rays g:nth-child(2) .tip {animation:tip1 2.1s linear infinite both;}
+  .rays g:nth-child(3) .seed {animation:seed2 2.1s linear infinite both;}
+  .rays g:nth-child(3) .connector {animation:connector2 2.1s linear infinite both;}
+  .rays g:nth-child(3) .tip {animation:tip2 2.1s linear infinite both;}
+  .rays g:nth-child(4) .seed {animation:seed3 2.1s linear infinite both;}
+  .rays g:nth-child(4) .connector {animation:connector3 2.1s linear infinite both;}
+  .rays g:nth-child(4) .tip {animation:tip3 2.1s linear infinite both;}
+  .rays g:nth-child(5) .seed {animation:seed4 2.1s linear infinite both;}
+  .rays g:nth-child(5) .connector {animation:connector4 2.1s linear infinite both;}
+  .rays g:nth-child(5) .tip {animation:tip4 2.1s linear infinite both;}
+  .rays g:nth-child(6) .seed {animation:seed5 2.1s linear infinite both;}
+  .rays g:nth-child(6) .connector {animation:connector5 2.1s linear infinite both;}
+  .rays g:nth-child(6) .tip {animation:tip5 2.1s linear infinite both;}
+  .rays g:nth-child(7) .seed {animation:seed6 2.1s linear infinite both;}
+  .rays g:nth-child(7) .connector {animation:connector6 2.1s linear infinite both;}
+  .rays g:nth-child(7) .tip {animation:tip6 2.1s linear infinite both;}
+  .rays g:nth-child(8) .seed {animation:seed7 2.1s linear infinite both;}
+  .rays g:nth-child(8) .connector {animation:connector7 2.1s linear infinite both;}
+  .rays g:nth-child(8) .tip {animation:tip7 2.1s linear infinite both;}
+  .rays g:nth-child(9) .seed {animation:seed8 2.1s linear infinite both;}
+  .rays g:nth-child(9) .connector {animation:connector8 2.1s linear infinite both;}
+  .rays g:nth-child(9) .tip {animation:tip8 2.1s linear infinite both;}
+  .rays g:nth-child(10) .seed {animation:seed9 2.1s linear infinite both;}
+  .rays g:nth-child(10) .connector {animation:connector9 2.1s linear infinite both;}
+  .rays g:nth-child(10) .tip {animation:tip9 2.1s linear infinite both;}
+  .rays g:nth-child(11) .seed {animation:seed10 2.1s linear infinite both;}
+  .rays g:nth-child(11) .connector {animation:connector10 2.1s linear infinite both;}
+  .rays g:nth-child(11) .tip {animation:tip10 2.1s linear infinite both;}
+  .rays g:nth-child(12) .seed {animation:seed11 2.1s linear infinite both;}
+  .rays g:nth-child(12) .connector {animation:connector11 2.1s linear infinite both;}
+  .rays g:nth-child(12) .tip {animation:tip11 2.1s linear infinite both;}
+  .rays g:nth-child(13) .seed {animation:seed12 2.1s linear infinite both;}
+  .rays g:nth-child(13) .connector {animation:connector12 2.1s linear infinite both;}
+  .rays g:nth-child(13) .tip {animation:tip12 2.1s linear infinite both;}
+  .rays g:nth-child(14) .seed {animation:seed13 2.1s linear infinite both;}
+  .rays g:nth-child(14) .connector {animation:connector13 2.1s linear infinite both;}
+  .rays g:nth-child(14) .tip {animation:tip13 2.1s linear infinite both;}
+}
+.seed,.tip {transform-box:fill-box;transform-origin:center}
+@keyframes seed0 {
+  0%,1.00% {transform:translateY(10px) scale(.12);opacity:0}
+  8.00% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  13.00%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector0 {
+  0%,4.40% { stroke-dashoffset:1; opacity:0 }
+  4.90% {opacity:1}
+  10.40%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip0 {
+  0%,8.40% {transform:translateY(10px) scale(.12);opacity:0}
+  15.40% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  20.40%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed1 {
+  0%,4.90% {transform:translateY(10px) scale(.12);opacity:0}
+  11.90% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  16.90%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector1 {
+  0%,8.30% { stroke-dashoffset:1; opacity:0 }
+  8.80% {opacity:1}
+  14.30%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip1 {
+  0%,12.30% {transform:translateY(10px) scale(.12);opacity:0}
+  19.30% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  24.30%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed2 {
+  0%,8.80% {transform:translateY(10px) scale(.12);opacity:0}
+  15.80% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  20.80%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector2 {
+  0%,12.20% { stroke-dashoffset:1; opacity:0 }
+  12.70% {opacity:1}
+  18.20%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip2 {
+  0%,16.20% {transform:translateY(10px) scale(.12);opacity:0}
+  23.20% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  28.20%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed3 {
+  0%,12.70% {transform:translateY(10px) scale(.12);opacity:0}
+  19.70% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  24.70%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector3 {
+  0%,16.10% { stroke-dashoffset:1; opacity:0 }
+  16.60% {opacity:1}
+  22.10%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip3 {
+  0%,20.10% {transform:translateY(10px) scale(.12);opacity:0}
+  27.10% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  32.10%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed4 {
+  0%,16.60% {transform:translateY(10px) scale(.12);opacity:0}
+  23.60% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  28.60%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector4 {
+  0%,20.00% { stroke-dashoffset:1; opacity:0 }
+  20.50% {opacity:1}
+  26.00%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip4 {
+  0%,24.00% {transform:translateY(10px) scale(.12);opacity:0}
+  31.00% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  36.00%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed5 {
+  0%,20.50% {transform:translateY(10px) scale(.12);opacity:0}
+  27.50% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  32.50%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector5 {
+  0%,23.90% { stroke-dashoffset:1; opacity:0 }
+  24.40% {opacity:1}
+  29.90%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip5 {
+  0%,27.90% {transform:translateY(10px) scale(.12);opacity:0}
+  34.90% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  39.90%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed6 {
+  0%,24.40% {transform:translateY(10px) scale(.12);opacity:0}
+  31.40% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  36.40%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector6 {
+  0%,27.80% { stroke-dashoffset:1; opacity:0 }
+  28.30% {opacity:1}
+  33.80%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip6 {
+  0%,31.80% {transform:translateY(10px) scale(.12);opacity:0}
+  38.80% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  43.80%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed7 {
+  0%,28.30% {transform:translateY(10px) scale(.12);opacity:0}
+  35.30% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  40.30%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector7 {
+  0%,31.70% { stroke-dashoffset:1; opacity:0 }
+  32.20% {opacity:1}
+  37.70%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip7 {
+  0%,35.70% {transform:translateY(10px) scale(.12);opacity:0}
+  42.70% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  47.70%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed8 {
+  0%,32.20% {transform:translateY(10px) scale(.12);opacity:0}
+  39.20% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  44.20%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector8 {
+  0%,35.60% { stroke-dashoffset:1; opacity:0 }
+  36.10% {opacity:1}
+  41.60%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip8 {
+  0%,39.60% {transform:translateY(10px) scale(.12);opacity:0}
+  46.60% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  51.60%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed9 {
+  0%,36.10% {transform:translateY(10px) scale(.12);opacity:0}
+  43.10% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  48.10%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector9 {
+  0%,39.50% { stroke-dashoffset:1; opacity:0 }
+  40.00% {opacity:1}
+  45.50%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip9 {
+  0%,43.50% {transform:translateY(10px) scale(.12);opacity:0}
+  50.50% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  55.50%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed10 {
+  0%,40.00% {transform:translateY(10px) scale(.12);opacity:0}
+  47.00% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  52.00%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector10 {
+  0%,43.40% { stroke-dashoffset:1; opacity:0 }
+  43.90% {opacity:1}
+  49.40%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip10 {
+  0%,47.40% {transform:translateY(10px) scale(.12);opacity:0}
+  54.40% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  59.40%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed11 {
+  0%,43.90% {transform:translateY(10px) scale(.12);opacity:0}
+  50.90% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  55.90%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector11 {
+  0%,47.30% { stroke-dashoffset:1; opacity:0 }
+  47.80% {opacity:1}
+  53.30%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip11 {
+  0%,51.30% {transform:translateY(10px) scale(.12);opacity:0}
+  58.30% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  63.30%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed12 {
+  0%,47.80% {transform:translateY(10px) scale(.12);opacity:0}
+  54.80% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  59.80%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector12 {
+  0%,51.20% { stroke-dashoffset:1; opacity:0 }
+  51.70% {opacity:1}
+  57.20%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip12 {
+  0%,55.20% {transform:translateY(10px) scale(.12);opacity:0}
+  62.20% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  67.20%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes seed13 {
+  0%,51.70% {transform:translateY(10px) scale(.12);opacity:0}
+  58.70% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  63.70%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
+@keyframes connector13 {
+  0%,55.10% { stroke-dashoffset:1; opacity:0 }
+  55.60% {opacity:1}
+  61.10%,81% {stroke-dashoffset:0; opacity:1}
+  91%,100% {opacity:0;stroke-dashoffset:0}
+}
+@keyframes tip13 {
+  0%,59.10% {transform:translateY(10px) scale(.12);opacity:0}
+  66.10% {transform:translateY(-1.5px) scale(1.1);opacity:1}
+  71.10%,81% {transform:translateY(0) scale(1);opacity:1}
+  91%,100% {transform:scale(.65);opacity:0}
+}
