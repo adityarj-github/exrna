@@ -629,3 +629,14 @@
 }
 
 /* End exRNA card backgrounds */
+
+/* exRNA wave */
+.section .cardsTrack .card {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #dff3fc !important;
+}
+.section .cardsTrack .card::before,
+.section .cardsTrack .card::after { background-image: none !important; }
+.section .card .cardContent { position:relative; z-index:1; background-image:none !important; }

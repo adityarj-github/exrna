@@ -1,32 +1,14 @@
 "use client";
 
 import { useScrollReveal } from "../useScrollReveal";
-import dynamic from "next/dynamic";
+import WorkWave from "./WorkWave";
 import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import { whereWeWorkData } from "@/data";
 import styles from "./WhereWeWork.module.css";
 
 // Load the shared particle renderer on demand.
-const cubes = [
-  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Dna), { ssr: false }),
-  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Cns), { ssr: false }),
-  dynamic(() => import("./cubes/WorkParticles").then(mod => mod.Microbial), { ssr: false }),
-];
 
-const cubeProps = {
-  disturbance: 96,
-  autoRotate: true,
-  theme: "light" as const,
-  color: "#087c9e",
-  accent: "#081A2B",
-  cubeColor: "#48788e",
-  style: {
-    width: "108%",
-    height: "108%",
-    overflow: "visible",
-  },
-};
 
 
 export function WhereWeWork() {
@@ -63,7 +45,7 @@ export function WhereWeWork() {
       <div className={styles.cardsViewport} role="region" aria-label="Research areas" tabIndex={0}>
         <div className={styles.cardsTrack}>
           {whereWeWorkData.cards.map((card, index) => {
-            const Cube = cubes[index] ?? cubes[0];
+
 
             return (
               <article
@@ -71,6 +53,7 @@ export function WhereWeWork() {
                 className={styles.card}
                 style={{ "--card-index": index } as CSSProperties}
               >
+                <WorkWave index={index} />
                 <div className={styles.cardContent}>
                   <div className={styles.cardTop}>
                     <div className={styles.cardHeading}>
@@ -81,9 +64,7 @@ export function WhereWeWork() {
                       <h3 className={styles.cardTitle}>{card.title}</h3>
                     </div>
 
-                    <div className={styles.thumbnail}>
-                      {cubesMounted ? <Cube {...cubeProps} className={styles.cubeSvg} /> : null}
-                    </div>
+                    <div aria-hidden="true" className={styles.thumbnail} style={{visibility:"hidden",pointerEvents:"none"}} />
                   </div>
 
                   <div className={styles.cardBottom}>
