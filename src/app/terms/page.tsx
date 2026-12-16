@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Terms of use | exRNA Therapeutics", 
 const sections = [
   {
     id: "about", title: "About this site",
-    content: <p>This website is published by exRNA Therapeutics at <a href="https://www.exrna.com">https://www.exrna.com</a>. It exists to describe the company and its research interests at a general level. It is informational only.</p>,
+    content: <p>This website is published by exRNA Therapeutics at <a href="/">https://www.exrna.com</a>. It exists to describe the company and its research interests at a general level. It is informational only.</p>,
   },
   {
     id: "permitted-use", title: "Permitted use",

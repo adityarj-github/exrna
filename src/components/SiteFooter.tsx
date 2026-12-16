@@ -8,7 +8,7 @@ const legal = ["Privacy", "Terms", "Disclaimer"];
 function links(labels: string[]) {
   return labels.map((label) => (
     <li key={label}>
-      <a href={`https://exrna.com/${label === "Home" ? "index" : label.toLowerCase()}.html`}>
+      <a href={label === "Home" ? "/" : "/" + label.toLowerCase()}>
         {label}
       </a>
     </li>

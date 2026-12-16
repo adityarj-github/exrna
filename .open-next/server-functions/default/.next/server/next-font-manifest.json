@@ -1,0 +1,72 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/capabilities/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/careers/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/company/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/company/researchers/md-zeyaullah/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/company/researchers/rohit-kumar/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/company/researchers/vivek-kumar-dwivedi/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/contact/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/disclaimer/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/privacy/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/science/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/terms/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": false,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

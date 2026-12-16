@@ -12,7 +12,7 @@ const email = <a href="mailto:admin@exrna.com">admin@exrna.com</a>;
 const sections = [
   {
     id: "who", title: "Who this notice is from",
-    content: <p>This notice applies to exRNA Therapeutics and to this website at <a href="https://www.exrna.com">https://www.exrna.com</a>. Our research operations are at {address}. If you have a question about anything here, write to {email}.</p>,
+    content: <p>This notice applies to exRNA Therapeutics and to this website at <a href="/">https://www.exrna.com</a>. Our research operations are at {address}. If you have a question about anything here, write to {email}.</p>,
   },
   {
     id: "collection", title: "What this website collects",

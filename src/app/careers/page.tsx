@@ -68,7 +68,7 @@ export default function CareersPage() {
         description="A short, specific note is more useful to us than a long general one."
         actions={[
           { label: "Write to us", href: email },
-          { label: "Read our science", href: "https://exrna.com/science.html" },
+          { label: "Read our science", href: "/science" },
         ]}
       />
     </main>

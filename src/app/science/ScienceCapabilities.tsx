@@ -13,7 +13,7 @@ export function ScienceCapabilities() {
           research-stage evaluation, and the documentation that holds them together.
         </p>
         <div data-reveal="120">
-          <a href="https://exrna.com/capabilities.html">See our capabilities</a>
+          <a href="/capabilities">See our capabilities</a>
         </div>
       </PageMotion>
     </section>

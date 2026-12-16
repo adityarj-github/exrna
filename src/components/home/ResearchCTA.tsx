@@ -35,7 +35,7 @@ export function ResearchCTA({ label, heading, description, actions }: ResearchCT
             </a>
           )) : (
             <>
-              <a className={styles.primary} href="/science.html">Explore our science</a>
+              <a className={styles.primary} href="/science">Explore our science</a>
               <a href="/contact">Contact exRNA</a>
               <a href="/careers">Explore careers</a>
             </>

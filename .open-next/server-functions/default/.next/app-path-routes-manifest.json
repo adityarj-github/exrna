@@ -1,0 +1,17 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/capabilities/page": "/capabilities",
+  "/careers/page": "/careers",
+  "/company/page": "/company",
+  "/company/researchers/md-zeyaullah/page": "/company/researchers/md-zeyaullah",
+  "/company/researchers/rohit-kumar/page": "/company/researchers/rohit-kumar",
+  "/company/researchers/vivek-kumar-dwivedi/page": "/company/researchers/vivek-kumar-dwivedi",
+  "/contact/page": "/contact",
+  "/disclaimer/page": "/disclaimer",
+  "/favicon.ico/route": "/favicon.ico",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/science/page": "/science",
+  "/terms/page": "/terms"
+}

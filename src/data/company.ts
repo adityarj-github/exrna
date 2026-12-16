@@ -30,7 +30,7 @@ export const companyData: CompanyInfo = {
   enquiriesHref: contactData.emailHref,
   description:
     "Founded in 2021, exRNA Therapeutics is a research-led biotechnology company operating from Bodh Gaya, Bihar. Our work spans nucleic-acid structure, oligonucleotide systems and microbial biology, supported by computational, molecular, cell-based and preclinical research capabilities.",
-  aboutHref: "https://exrna.com/company.html",
+  aboutHref: "/company",
   facts: [
     {
       label: "Founded",

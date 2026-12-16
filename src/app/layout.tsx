@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 // Developer: Daya Shankar | https://linkedin.com/in/dayashanknar | https://instagram.com/dayashank_ar
 import { SiteFooter } from "@/components/SiteFooter";
 import type { Metadata } from "next";
@@ -12,9 +13,10 @@ export const metadata: Metadata = {
     "Nucleic-acid structure, oligonucleotide systems and microbial biology.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  await connection();
   return (
-    <html lang="en" className={`${switzer.variable} ${involve.variable}`}>
+    <html data-exrna-render={crypto.randomUUID()} lang="en" className={`${switzer.variable} ${involve.variable}`}>
       <head>
         <template id="exrna-developer-credit" dangerouslySetInnerHTML={{ __html: `
 <!--
