@@ -9,8 +9,22 @@ export function GatherHelix() {
     const canvas = ref.current;
     const host = canvas?.closest("section");
     if (!canvas || !host) return;
-    const cloud = mountGatherCloud(canvas, host);
-    return () => cloud.dispose();
+    const loader = host.previousElementSibling;
+    let cloud: ReturnType<typeof mountGatherCloud> | undefined;
+    const observer = new MutationObserver(start);
+    function start() {
+      if (!canvas || !host || cloud || loader?.getAttribute("data-home-intro") === "waiting") return;
+      observer.disconnect();
+      try {
+        cloud = mountGatherCloud(canvas, host);
+      } catch (error) {
+        host.querySelector("img")?.setAttribute("data-helix-ready","true");
+        console.error("Hero particles unavailable",error);
+      }
+    }
+    if (loader) observer.observe(loader,{attributes:true,attributeFilter:["data-home-intro"]});
+    start();
+    return () => { observer.disconnect(); cloud?.dispose(); };
   }, []);
   return (
     <canvas ref={ref} aria-hidden="true" style={{

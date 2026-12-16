@@ -44,26 +44,34 @@ export default function HomeLoader() {
     let fonts = !document.fonts, decoded = !photo;
     const events = new AbortController();
     const options = {signal:events.signal};
-    const observer = new MutationObserver(check);
+    // The loader waits for assets only. The hero starts after the overlay exits.
+    const overlay = panel;
+    let fallback = 0;
+    function release() {
+      if (!alive || overlay.dataset.homeIntro === "ready") return;
+      window.clearTimeout(fallback);
+      overlay.removeEventListener("animationend", onExit);
+      overlay.dataset.homeIntro = "ready";
+    }
+    function onExit(event: AnimationEvent) {
+      if (event.target === overlay && done) release();
+    }
     function finish() {
-      if (!alive || done || !panel) return;
+      if (!alive || done) return;
       done = true;
-      observer.disconnect();
       events.abort();
-      clearTimeout(timer);
-      panel.dataset.done = "true";
-      panel.setAttribute("aria-hidden","true");
+      window.clearTimeout(timer);
+      overlay.addEventListener("animationend", onExit);
+      overlay.dataset.done = "true";
+      overlay.setAttribute("aria-hidden","true");
+      if (reduced || getComputedStyle(overlay).display === "none") release();
+      else fallback = window.setTimeout(release, 600);
     }
     function check() {
-      if (loaded && fonts && decoded && (reduced || !photo || !photo.naturalWidth ||
-          photo.dataset.helixReady === "true")) finish();
+      if (loaded && fonts && decoded) finish();
     }
-    const timer = window.setTimeout(() => {
-      if (photo) photo.dataset.helixReady = "true";
-      finish();
-    }, 8000);
+    const timer = window.setTimeout(finish, 8000);
     if (photo) {
-      observer.observe(photo,{attributes:true,attributeFilter:["data-helix-ready"]});
       const ready = () => {decoded=true; check();};
       if (photo.decode) photo.decode().then(ready,ready);
       else if (photo.complete) ready();
@@ -75,9 +83,10 @@ export default function HomeLoader() {
     document.fonts?.ready.then(() => {fonts=true; check();});
     window.addEventListener("load",() => {loaded=true;check();},options);
     check();
-    return () => {alive=false;clearTimeout(timer);observer.disconnect();events.abort();};
+    return () => {alive=false;clearTimeout(timer);clearTimeout(fallback);
+      overlay.removeEventListener("animationend",onExit);events.abort();};
   },[]);
-  return <div className={styles.screen} ref={ref} role="status" aria-label="Loading exRNA Therapeutics" data-lenis-prevent="">
+  return <div className={styles.screen} data-home-intro="waiting" ref={ref} role="status" aria-label="Loading exRNA Therapeutics" data-lenis-prevent="">
     <div className={styles.mark} aria-hidden="true">
       <LogoProgress />
       <div className={styles.loadingText}>Loading...</div>

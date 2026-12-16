@@ -338,3 +338,11 @@
 @media (scripting: none) {
   .bgImage { opacity: 1; }
 }
+
+/* Pause every entrance from the first paint, including stagger delays. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-home-intro="waiting"] + .hero,
+  [data-home-intro="waiting"] + .hero * {
+    animation-play-state: paused !important;
+  }
+}
