@@ -1,0 +1,61 @@
+.content {
+  margin: 0 var(--gutter, 4vw) clamp(3rem, 6vw, 7rem);
+  color: var(--primary-bg);
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.12vw, 1.24rem);
+  overflow-wrap: anywhere;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.55fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+}
+.content h2, .content h3 {
+  margin: 0 0 1rem;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.content h2 { font-size: clamp(1.65rem, 2.65vw, 3.25rem); }
+.content h3 { font-size: clamp(1.35rem, 1.85vw, 2.35rem); }
+.content p { margin: 0; }
+.content a { color: #00616a; text-decoration: underline; text-underline-offset: .22em; }
+.content a:hover { color: var(--primary-bg); }
+.content a:focus-visible { outline: 3px solid #007673; outline-offset: 4px; }
+.details {
+  background: #e5f4fa;
+  border-radius: clamp(1.1rem, 1.5vw, 1.65rem);
+  padding: clamp(1.35rem, 2.75vw, 3.25rem);
+}
+.details dl { display: grid; gap: 1.35rem; margin: 1.7rem 0 2rem; }
+.details dt { color: #00616a; font-size: .9rem; margin-bottom: .2rem; }
+.details dd { margin: 0; font-weight: 600; line-height: 1.5; }
+.details address { font-style: normal; }
+.details dd a { color: var(--primary-bg); text-decoration: none; }
+.details dd a:hover { text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .65rem 1.55rem;
+  text-decoration: none;
+  border: 1px solid var(--primary-bg);
+  border-radius: 999px;
+  color: var(--primary-bg);
+  font-size: .95rem;
+  font-weight: 600;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.actions a:first-child { background: var(--primary-bg); color: white; }
+.actions a:hover { background: var(--primary); color: var(--primary-bg); border-color: var(--primary); }
+.enquiries { display: grid; gap: clamp(2rem, 3vw, 3.5rem); }
+.enquiries article a { display: inline-block; margin-top: .8rem; font-weight: 600; }
+.expect { margin-top: clamp(3rem, 5vw, 6rem); }
+.expect p + p { margin-top: 1rem; }
+@media (max-width: 840px) {
+  .layout { grid-template-columns: minmax(0,1fr); gap: 2.75rem; }
+  .actions a { flex: 1 1 6rem; padding-inline: .7rem; }
+}

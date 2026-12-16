@@ -93,3 +93,8 @@
   text-transform: uppercase;
   color: #006674;
 }
+
+/* exRNA CTA colours */
+.actions a { color: var(--primary-bg); border-color: var(--primary-bg); }
+.actions .primary { background-color: var(--primary-bg); color: white; }
+.actions a:hover { background-color: var(--primary); color: var(--primary-bg); border-color: var(--primary); }

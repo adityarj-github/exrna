@@ -32,7 +32,7 @@ export default function CapabilitiesPage() {
         description="If your work overlaps with these capabilities and you would like to discuss it, please get in touch."
         actions={[
           { label: "Email us", href: "mailto:admin@exrna.com" },
-          { label: "Contact details", href: "https://exrna.com/contact.html" },
+          { label: "Contact details", href: "/contact" },
         ]}
       />
     </main>

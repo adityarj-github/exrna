@@ -303,3 +303,61 @@
     animation: none;
   }
 }
+
+
+
+/* exRNA floating pills */
+.header {
+  background: transparent;
+  pointer-events: none;
+}
+/* Compact navy pills */
+.header, .header.onLightBg, .header .navLink { color: #fff; }
+.header .logoLight { opacity: 1; }
+.header .logoDark { opacity: 0; }
+.header .hamburgerIcon { filter: brightness(0) invert(1); }
+.header .inner {
+  padding: 14px var(--gutter, 3vw);
+  gap: 1rem;
+}
+.header .logoLink, .header .nav, .header .menuButton, .header .backdropOpen {
+  pointer-events: auto;
+}
+.header .logoLink, .header .menuButton, .header .navList {
+  border-radius: 999px;
+  transition: background-color .22s ease, box-shadow .22s ease;
+}
+.header .logoLink {
+  width: 110px; padding: 0 14px 0 0;
+  height: 48px;
+}
+.header .logo {
+  width: 96px;
+  height: 48px;
+  inset: 0 auto 0 0; padding: 0;
+  object-position: left center;
+}
+.header.onLightBg .logoLink, .header.onLightBg .menuButton {
+  background-color: var(--primary-bg);
+  box-shadow: 0 4px 20px rgb(8 26 43 / 10%);
+}
+@media (min-width: 769px) {
+  .header .navList {
+    min-height: 48px;
+    padding-inline: clamp(1.35rem, 2vw, 2.1rem);
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+  .header.onLightBg .navList {
+    background-color: var(--primary-bg);
+    box-shadow: 0 4px 20px rgb(8 26 43 / 10%);
+  }
+}
+@media (max-width: 768px) {
+  .header .inner { padding-block: 10px; }
+  .header .logoLink { width: 98px; height: 44px; padding-right: 10px; }
+  .header .logo { width: 88px; height: 44px; inset: 0 auto 0 0; }
+  .header .menuButton { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .logoLink, .header .navList, .header .menuButton { transition: none; }
+}

@@ -61,7 +61,7 @@ export function SiteFooter() {
       <div className={styles.bottom}>
         <p>© 2026 exRNA Therapeutics. All rights reserved.</p>
         <nav aria-label="Copyright and policies">
-          <ul>{links(legal)}</ul>
+          <ul>{legal.map((label) => label === "Disclaimer" ? <li key={label}><a href="/disclaimer">{label}</a></li> : label === "Terms" ? <li key={label}><a href="/terms">{label}</a></li> : label === "Privacy" ? <li key={label}><a href="/privacy">{label}</a></li> : links([label]))}</ul>
         </nav>
       </div>
     </footer>

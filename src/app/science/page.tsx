@@ -49,7 +49,7 @@ export default function SciencePage() {
         description="If you are a researcher, prospective collaborator or student with a question about our areas of work, we are glad to hear from you."
         actions={[
           { label: "Email us", href: "mailto:admin@exrna.com" },
-          { label: "Contact details", href: "https://exrna.com/contact.html" },
+          { label: "Contact details", href: "/contact" },
         ]}
       />
     </main>

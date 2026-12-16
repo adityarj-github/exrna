@@ -7,59 +7,6 @@ import { usePathname } from "next/navigation";
 import { headerNavItems } from "@/data";
 import styles from "./Header.module.css";
 
-function parseRgba(color: string): [number, number, number, number] | null {
-  const match = color.match(
-    /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i
-  );
-  if (!match) return null;
-  return [
-    Number(match[1]),
-    Number(match[2]),
-    Number(match[3]),
-    match[4] !== undefined ? Number(match[4]) : 1,
-  ];
-}
-
-function isLightElementUnderPoint(
-  headerEl: HTMLElement,
-  x: number,
-  y: number
-): boolean {
-  const elements = document.elementsFromPoint(x, y);
-  const layers: [number, number, number, number][] = [];
-
-  for (const node of elements) {
-    if (headerEl.contains(node) || !(node instanceof HTMLElement)) {
-      continue;
-    }
-
-    const themeOverride = node.dataset.headerTheme;
-    if (themeOverride === "light") return true;
-    if (themeOverride === "dark") return false;
-
-    const rgba = parseRgba(getComputedStyle(node).backgroundColor);
-    if (!rgba || rgba[3] <= 0.02) continue;
-
-    layers.push(rgba);
-    if (rgba[3] >= 0.99) break;
-  }
-
-  // Composite layers bottom-up over default white background
-  let r = 255;
-  let g = 255;
-  let b = 255;
-
-  for (let i = layers.length - 1; i >= 0; i -= 1) {
-    const [lr, lg, lb, alpha] = layers[i];
-    r = lr * alpha + r * (1 - alpha);
-    g = lg * alpha + g * (1 - alpha);
-    b = lb * alpha + b * (1 - alpha);
-  }
-
-  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return luminance > 0.55;
-}
-
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -67,36 +14,51 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    let rafId = 0;
+    const bar = headerRef.current;
+    if (!bar) return;
+    const selector = 'section[aria-labelledby="hero-heading"], section[aria-labelledby="page-title"], [data-exrna-hero]';
+    let hero: HTMLElement | null = null;
+    let observer: IntersectionObserver | undefined;
+    let lastHeight = -1;
 
-    const detectBackground = () => {
-      const headerEl = headerRef.current;
-      if (!headerEl) return;
-
-      const rect = headerEl.getBoundingClientRect();
-      const sampleY = Math.max(1, Math.round(rect.top + rect.height / 2));
-      const sampleX = Math.round(window.innerWidth * 0.5);
-
-      const nextIsLight = isLightElementUnderPoint(headerEl, sampleX, sampleY);
-      setOnLightBg((prev) => (prev === nextIsLight ? prev : nextIsLight));
-    };
-
-    const scheduleDetect = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        detectBackground();
+    const sync = () => {
+      const next = document.querySelector<HTMLElement>(selector);
+      const height = Math.ceil(bar.getBoundingClientRect().height);
+      if (next === hero && height === lastHeight) return;
+      observer?.disconnect();
+      hero = next;
+      lastHeight = height;
+      if (!next) {
+        setOnLightBg(true);
+        return;
+      }
+      const update = () => {
+        const rect = next.getBoundingClientRect();
+        setOnLightBg(rect.bottom < height || rect.top > 0);
+      };
+      update();
+      observer = new IntersectionObserver(update, {
+        rootMargin: "-" + height + "px 0px 0px 0px",
       });
+      observer.observe(next);
     };
 
-    detectBackground();
-    window.addEventListener("scroll", scheduleDetect, { passive: true });
-    window.addEventListener("resize", scheduleDetect, { passive: true });
-
+    sync();
+    const size = new ResizeObserver(sync);
+    size.observe(bar);
+    // A streamed page can mount its hero after navigation.
+    const changes = new MutationObserver((records) => {
+      if (hero && !hero.isConnected) {
+        sync();
+        return;
+      }
+      if (!hero && records.some(record => record.addedNodes.length > 0)) sync();
+    });
+    changes.observe(document.body, { childList: true, subtree: true });
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleDetect);
-      window.removeEventListener("resize", scheduleDetect);
+      observer?.disconnect();
+      changes.disconnect();
+      size.disconnect();
     };
   }, [pathname]);
 

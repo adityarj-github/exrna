@@ -1,0 +1,130 @@
+.content {
+  margin: 0 var(--gutter, 4vw) clamp(3rem, 6vw, 7rem);
+  color: var(--primary-bg);
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.12vw, 1.24rem);
+}
+.content h2, .content h3 {
+  margin: 0 0 .85rem;
+  line-height: 1.15;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+.content h2 { font-size: clamp(1.65rem, 2.65vw, 3.25rem); }
+.content h3 { font-size: clamp(1.23rem, 1.65vw, 2rem); }
+.content p { margin: 0; }
+.content p + p { margin-top: 1em; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(22rem, 1fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  align-items: start;
+}
+.positions {
+  background: #e5f4fa;
+  border-radius: clamp(1.1rem, 1.5vw, 1.65rem);
+  padding: clamp(1.25rem, 2.25vw, 3rem);
+  font-size: clamp(1rem, 1.04vw, 1.16rem);
+  scroll-margin-top: 7rem;
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-bg);
+  color: white;
+  border-radius: 999px;
+  padding: .78rem 1.3rem;
+  margin: 1.4rem 0;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color .2s, color .2s;
+}
+.email:hover { background: var(--primary); color: var(--primary-bg); }
+.email:focus-visible { outline: 3px solid #007673; outline-offset: 3px; }
+.notice { font-size: .92rem; line-height: 1.55; }
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(2rem, 3.5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 7rem);
+}
+.areas .label {
+  margin-bottom: .7rem;
+  color: #006575;
+  font-size: .875rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.areas h2 { font-size: clamp(1.6rem, 2.1vw, 2.6rem); }
+@media (max-width: 1000px) { .areas { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 640px) {
+  .areas { grid-template-columns: minmax(0,1fr); }
+  .email { width: 100%; }
+}
+
+/* Illustrated fields of interest */
+.content .areas { display: block; }
+.areas header h2 { font-size: clamp(1.65rem, 2.65vw, 3.25rem); }
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 1.35vw, 1.75rem);
+  margin-top: clamp(1.5rem, 2.5vw, 3rem);
+}
+.fieldGrid article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 1.55vw, 2rem);
+  background-color: #e1f2f8;
+  border-radius: clamp(1.1rem, 1.5vw, 1.65rem);
+  overflow: hidden;
+  min-width: 0;
+  color: var(--primary-bg);
+}
+.fieldGrid article h3 {
+  order: 0;
+  font-size: clamp(1.18rem, 1.31vw, 1.7rem);
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fieldGrid article::before {
+  content: "";
+  order: 1;
+  flex: 0 0 auto;
+  height: clamp(8rem, 10vw, 12rem);
+  margin-inline: calc(-1 * clamp(1.2rem, 1.55vw, 2rem));
+  background: var(--illustration) right center / auto 190% no-repeat;
+  mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+  mask-image: linear-gradient(transparent, black 16%, black 84%, transparent), linear-gradient(to right,transparent,black 40%);
+  mask-composite: intersect;
+}
+.fieldGrid article p {
+  order: 2;
+  font-size: clamp(1rem, 1vw, 1.15rem);
+  line-height: 1.55;
+}
+@media (max-width: 1399px) {
+  .fieldGrid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .fieldGrid article { grid-column: span 2; }
+  .fieldGrid article:nth-last-child(-n+2) { grid-column: span 3; }
+}
+@media (max-width: 940px) {
+  .fieldGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fieldGrid article:nth-child(n) { grid-column: span 1; }
+  .fieldGrid article:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .fieldGrid { grid-template-columns: minmax(0,1fr); }
+}
+.fieldGrid article:nth-child(1) { --illustration: url("/careers-fields/molecular.webp"); }
+.fieldGrid article:nth-child(2) { --illustration: url("/careers-fields/computational.webp"); }
+.fieldGrid article:nth-child(3) { --illustration: url("/careers-fields/microbiology.webp"); }
+.fieldGrid article:nth-child(4) { --illustration: url("/careers-fields/analytical.webp"); }
+.fieldGrid article:nth-child(5) { --illustration: url("/careers-fields/documentation.webp"); }
