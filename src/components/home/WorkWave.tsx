@@ -23,6 +23,8 @@ function interior(canvas:HTMLCanvasElement, outside:HTMLImageElement, inside:HTM
 export default function WorkWave({index}:{index:number}){
   const particles=useRef<HTMLCanvasElement>(null);
   const detail=useRef<HTMLCanvasElement>(null);
+  // exRNA original card lens
+  const lens=useRef<HTMLCanvasElement>(null);
   const name=art[index];
   const src="/"+name+".png?v=3";
   useEffect(()=>{
@@ -40,6 +42,7 @@ export default function WorkWave({index}:{index:number}){
     const fallback=()=>{
       if(disposed)return;
       failed=true;
+      if(lens.current)lens.current.style.display="none";
       canvas.style.opacity="0";
       inner.style.opacity="0";
       box.style.backgroundImage='url("'+src+'")';
@@ -50,7 +53,13 @@ export default function WorkWave({index}:{index:number}){
       artImage.src="/particles/"+name+"-inside.png";
       Promise.all([outer.decode(),artImage.decode()]).then(()=>{
         if(disposed || failed)return;
-        interior(inner,outer,artImage,index);
+        if (lens.current && (index===0 || index===2)) {
+          // Original surface behind particles, with the inner art in a local lens.
+          interior(inner,outer,outer,index);
+          interior(lens.current,outer,artImage,index);
+        } else {
+          interior(inner,outer,artImage,index);
+        }
         prepared=true;
         reveal();
       }).catch(()=>{ /* The particle layer remains interactive. */ });
@@ -84,6 +93,7 @@ export default function WorkWave({index}:{index:number}){
     right:"1.5%",width:"97%",aspectRatio:"10 / 7",pointerEvents:"none",zIndex:0,
     backgroundSize:"100% 100%",maskImage:"linear-gradient(black 62%,transparent 98%)"}}>
     <canvas ref={detail} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,transform:"translateY(12px)",transition:"opacity 700ms ease, transform 700ms ease-out"}} />
+    {(index===0 || index===2) && <canvas ref={lens} data-work-lens="" style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,pointerEvents:"none"}} />}
     <canvas ref={particles} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:1}} />
   </div>;
 }

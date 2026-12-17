@@ -343,6 +343,28 @@ export function mountGatherCloud(canvas, options = {}) {
     const fromImage = [sample0,sample1,sample2][options.index];
     const abort = new AbortController();
     let gathered = false;
+    // exRNA original card lens
+    const lens = (options.index === 0 || options.index === 2)
+        ? canvas.parentElement.querySelector("[data-work-lens]") : null;
+    let previousLens = "";
+    function updateLens() {
+        const strength = gathered && !media.matches ? pointer.hover : 0;
+        if (strength < .005) {
+            if (previousLens) { lens.style.opacity = "0"; previousLens = ""; }
+            return;
+        }
+        const x = Math.round((pointer.x+1)*width*.5);
+        const y = Math.round((1-pointer.y)*height*.5);
+        const size = Math.round(Math.min(radius,Math.max(42,width*.17))*.94);
+        const alpha = strength.toFixed(3);
+        const key = [x,y,size,alpha].join("/");
+        if (key === previousLens) return;
+        previousLens = key;
+        const mask = 'radial-gradient(circle '+size+'px at '+x+'px '+y+'px, black 40%, transparent 100%)';
+        lens.style.webkitMaskImage = mask;
+        lens.style.maskImage = mask;
+        lens.style.opacity = alpha;
+    }
     let dead = false, frame = 0, elapsed = 0, last = 0, ready = false, visible = true;
     const limit = Math.round(clamp(finite(options.maxPoints, 262144), 2000, 1000000));
     const mobileLimit = Math.round(clamp(finite(options.mobilePoints, 90000), 1000, limit));
@@ -425,6 +447,7 @@ export function mountGatherCloud(canvas, options = {}) {
         const contain = options.fit !== "cover";
         const fitX = options.alignToImage ? 1 : (contain ? Math.min(1, cloud.aspect / vAspect) : Math.max(1, cloud.aspect / vAspect)) * scale;
         const fitY = options.alignToImage ? 1 : (contain ? Math.min(1, vAspect / cloud.aspect) : Math.max(1, vAspect / cloud.aspect)) * scale;
+        if (lens) updateLens();
         const spacing = width * fitX / cloud.columns;
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(program);
