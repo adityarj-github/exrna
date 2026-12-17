@@ -37,7 +37,6 @@ export default function WorkWave({index}:{index:number}){
     const reveal=()=>{
       if(disposed || !prepared || !gathered)return;
       inner.style.opacity="1";
-      inner.style.transform="translateY(0)";
     };
     const fallback=()=>{
       if(disposed)return;
@@ -92,7 +91,7 @@ export default function WorkWave({index}:{index:number}){
   return <div aria-hidden="true" style={{position:"absolute",top:"clamp(12px, 1.2vw, 24px)",
     right:"1.5%",width:"97%",aspectRatio:"10 / 7",pointerEvents:"none",zIndex:0,
     backgroundSize:"100% 100%",maskImage:"linear-gradient(black 62%,transparent 98%)"}}>
-    <canvas ref={detail} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,transform:"translateY(12px)",transition:"opacity 700ms ease, transform 700ms ease-out"}} />
+    <canvas ref={detail} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,transition:"opacity 700ms ease"}} />
     {(index===0 || index===2) && <canvas ref={lens} data-work-lens="" style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,pointerEvents:"none"}} />}
     <canvas ref={particles} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:1}} />
   </div>;
