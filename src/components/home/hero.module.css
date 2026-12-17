@@ -12,13 +12,14 @@
 
 .bgParallax {
   position: absolute;
-  inset: -10% 0 -6% 0;
+  inset: 0 0 -16% 0;
+  transform-origin: center top;
   will-change: transform;
 }
 
 .bgImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .overlay {
@@ -346,3 +347,5 @@
     animation-play-state: paused !important;
   }
 }
+
+/* exRNA interior v1 */

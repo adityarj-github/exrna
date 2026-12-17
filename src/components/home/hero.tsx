@@ -41,7 +41,7 @@ export function Hero() {
       tl.to(
         bgRef.current,
         {
-          yPercent: 18,
+          yPercent: -10,
           scale: 1.08,
           ease: "none",
         },
@@ -221,3 +221,5 @@ export function Hero() {
 }
 
 export default Hero;
+
+/* exRNA interior v1 */

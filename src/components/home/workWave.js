@@ -40,7 +40,7 @@ function sample0(img, depthMap, limit) {
             const i = y * columns + x, p = i * 4;
             // Retain purple strand pixels and let the pale blue field show through.
             const purple = rgb[p] - rgb[p + 1];
-            const ink = clamp((purple - 12) / 39, 0, 1);
+            const ink = clamp((purple - 3) / 18, 0, 1);
             const a = rgb[p + 3] / 255 * ink * ink * (3 - 2 * ink);
             if (a < 0.025)
                 continue;
@@ -48,8 +48,8 @@ function sample0(img, depthMap, limit) {
             const brightness = Math.max(r, g, b);
             const d = depths ? depths[p] / 255 : Math.pow(brightness, 0.7);
             // Sub-pixel jitter removes the regular grid without losing image detail.
-            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.85) / columns * 2 - 1) * aspect;
-            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.85) / rows * 2;
+            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.45) / columns * 2 - 1) * aspect;
+            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.45) / rows * 2;
             data[k++] = (d - 0.5) * 1.2 + (hash(i * 3 + 3) - 0.5) * 0.045;
             data[k++] = r;
             data[k++] = g;
@@ -72,7 +72,7 @@ function sample1(img, depthMap, limit) {
             // Separate the blue subject from the pale field using color contrast.
             const red = rgb[p];
             const green = rgb[p + 1];
-            const ink = clamp((green - red - 28) / 29, 0, 1);
+            const ink = clamp(Math.max((green-red-29)/18,(rgb[p+2]-red-54)/28,(185-red)/60),0,1);
             const a = rgb[p + 3] / 255 * ink * ink * (3 - 2 * ink);
             if (a < 0.025)
                 continue;
@@ -80,8 +80,8 @@ function sample1(img, depthMap, limit) {
             const brightness = Math.max(r, g, b);
             const d = depths ? depths[p] / 255 : Math.pow(brightness, 0.7);
             // Sub-pixel jitter removes the regular grid without losing image detail.
-            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.85) / columns * 2 - 1) * aspect;
-            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.85) / rows * 2;
+            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.45) / columns * 2 - 1) * aspect;
+            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.45) / rows * 2;
             data[k++] = (d - 0.5) * 1.2 + (hash(i * 3 + 3) - 0.5) * 0.045;
             data[k++] = r;
             data[k++] = g;
@@ -104,7 +104,7 @@ function sample2(img, depthMap, limit) {
             // Separate the blue subject from the pale field using color contrast.
             const red = rgb[p];
             const green = rgb[p + 1];
-            const ink = clamp((218 - red) / 83, 0, 1) * clamp((green - red - 22) / 12, 0, 1);
+            const ink = clamp(Math.max((green-red-29)/18,(rgb[p+2]-red-54)/28,(185-red)/60),0,1);
             const a = rgb[p + 3] / 255 * ink * ink * (3 - 2 * ink);
             if (a < 0.025)
                 continue;
@@ -112,8 +112,8 @@ function sample2(img, depthMap, limit) {
             const brightness = Math.max(r, g, b);
             const d = depths ? depths[p] / 255 : Math.pow(brightness, 0.7);
             // Sub-pixel jitter removes the regular grid without losing image detail.
-            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.85) / columns * 2 - 1) * aspect;
-            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.85) / rows * 2;
+            data[k++] = ((x + 0.5 + (hash(i * 3 + 1) - 0.5) * 0.45) / columns * 2 - 1) * aspect;
+            data[k++] = 1 - (y + 0.5 + (hash(i * 3 + 2) - 0.5) * 0.45) / rows * 2;
             data[k++] = (d - 0.5) * 1.2 + (hash(i * 3 + 3) - 0.5) * 0.045;
             data[k++] = r;
             data[k++] = g;
@@ -311,9 +311,9 @@ void main(){
   ndc+=pushed*edgeBlend*safeTravel*2./uViewport;
   gl_Position=vec4(ndc,0.,1.);
   float light=max(aColor.r,max(aColor.g,aColor.b));
-  gl_PointSize=clamp(uPointSize*perspective*(.73+rnd.x*.54)*(.88+light*.30),1.,8.);
+  gl_PointSize=clamp(uPointSize*perspective*(.94+rnd.x*.12),1.,8.);
   vColor=pow(max(aColor.rgb,vec3(0.)),vec3(1.));
-  vAlpha=aColor.a*(.28+.72*smoothstep(.015,.45,light))*(.28+.72*gather);
+  vAlpha=aColor.a*(.94+.06*light)*(.28+.72*gather);
 }`;
 const FRAGMENT = `#version 300 es
 precision mediump float;
@@ -322,7 +322,7 @@ in float vAlpha;
 out vec4 fragColor;
 void main(){
   float r=length(gl_PointCoord-.5);
-  float coverage=1.-smoothstep(.29,.50,r);
+  float coverage=1.-smoothstep(.37,.50,r);
   fragColor=vec4(vColor,vAlpha*coverage);
 }`;
 function shader(gl, type, source) {
@@ -375,15 +375,15 @@ export function mountGatherCloud(canvas, options = {}) {
         if (dead || !gl)
             return;
         const rect = canvas.getBoundingClientRect();
-        width = Math.max(1, rect.width);
-        height = Math.max(1, rect.height);
+        width = Math.max(1, canvas.clientWidth || rect.width);
+        height = Math.max(1, canvas.clientHeight || rect.height);
         dpr = Math.min(window.devicePixelRatio || 1, maxDpr, width < breakpoint ? 1.5 : maxDpr);
         const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
         if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w;
             canvas.height = h;
         }
-        gl.viewport(0, 0, w, h);
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
         if (ready) {
             const wanted = width < breakpoint ? mobileLimit : limit;
             if (wanted !== chosenLimit)
@@ -446,6 +446,7 @@ export function mountGatherCloud(canvas, options = {}) {
         two("uViewport", width, height);
         two("uPointer", pointer.x, pointer.y);
         two("uAngles", reduced || options.alignToImage ? 0 : (auto ? Math.sin(t * .32) * .09 : 0), reduced || options.alignToImage ? 0 : (auto ? Math.sin(t * .27 + .8) * .055 : 0));
+        if (!count) { report(new Error("Empty foreground")); return; }
         gl.drawArrays(gl.POINTS, 0, count);
         if (!gathered && (reduced || elapsed >= duration)) {
             gathered = true;
@@ -561,7 +562,7 @@ export function mountGatherCloud(canvas, options = {}) {
             report(e);
         } });
         ro.observe(canvas);
-        io = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; if (visible)
+        io = new IntersectionObserver(entries => { visible = entries[entries.length-1]?.isIntersecting ?? true; if (visible)
             wake();
         else
             stop(); });
@@ -591,6 +592,7 @@ export function mountGatherCloud(canvas, options = {}) {
                 }
                 if (dead)
                     return;
+                resize();
                 ready = true;
                 rebuild(width < breakpoint ? mobileLimit : limit);
                 elapsed = media.matches ? duration : 0;
@@ -607,3 +609,5 @@ export function mountGatherCloud(canvas, options = {}) {
     return controller;
 }
 
+
+/* exRNA interior v1 */

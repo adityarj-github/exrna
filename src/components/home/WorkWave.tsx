@@ -1,57 +1,89 @@
 "use client";
-import {useEffect, useRef} from "react";
-const images = ["/rnaw.png","/cnsw.png?v=3","/microw.png?v=3"];
+import { useEffect, useRef } from "react";
+const art = ["rnaw","cnsw","microw"];
 
-export default function WorkWave({index}:{index:number}) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const image = useRef<HTMLDivElement>(null);
-  const src = images[index];
-  useEffect(() => {
-    const canvas = ref.current;
-    const layer = image.current;
-    if (!canvas || !layer || !src) return;
-    let disposed = false;
-    let controller: {dispose():void} | undefined;
-    const reveal = () => {
-      if (disposed) return;
-      layer.style.opacity = "1";
-      layer.style.transform = "translateY(0)";
+// Both layers use the same UV coordinates. Clip the inner artwork to the
+// original foreground, ignoring cast shadows and the pale background.
+function interior(canvas:HTMLCanvasElement, outside:HTMLImageElement, inside:HTMLImageElement, index:number) {
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  if(!ctx) throw new Error("Canvas unavailable");
+  const w=canvas.width=1100, h=canvas.height=770;
+  ctx.drawImage(outside,0,0,w,h);
+  const mask=ctx.getImageData(0,0,w,h).data;
+  ctx.drawImage(inside,0,0,w,h);
+  const frame=ctx.getImageData(0,0,w,h);
+  for(let p=0;p<mask.length;p+=4){
+    const r=mask[p],g=mask[p+1],b=mask[p+2];
+    const coverage=index===0 ? (r-g-3)/18 : Math.max((g-r-29)/18,(b-r-54)/28,(185-r)/60);
+    frame.data[p+3]*=Math.min(1,Math.max(0,coverage));
+  }
+  ctx.putImageData(frame,0,0);
+}
+
+export default function WorkWave({index}:{index:number}){
+  const particles=useRef<HTMLCanvasElement>(null);
+  const detail=useRef<HTMLCanvasElement>(null);
+  const name=art[index];
+  const src="/"+name+".png?v=3";
+  useEffect(()=>{
+    const canvas=particles.current, inner=detail.current;
+    const box=canvas?.parentElement, card=box?.parentElement;
+    if(!canvas || !inner || !box || !card || !name)return;
+    // Original pointer-driven particle split. Keep both layers mounted.
+    let disposed=false, prepared=false, gathered=false, failed=false;
+    let engine:{dispose():void}|undefined;
+    const reveal=()=>{
+      if(disposed || !prepared || !gathered)return;
+      inner.style.opacity="1";
+      inner.style.transform="translateY(0)";
     };
-    const fallback = () => { if (!disposed) { canvas.style.opacity = "0"; reveal(); } };
-    if (!window.IntersectionObserver || !window.ResizeObserver ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      layer.style.transition = "none";
-      fallback();
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || disposed) return;
-      observer.disconnect();
-      import("./workWave").then(({mountGatherCloud}) => {
-        if (disposed) return;
-        canvas.style.opacity = ".78";
-        controller = mountGatherCloud(canvas,{
+    const fallback=()=>{
+      if(disposed)return;
+      failed=true;
+      canvas.style.opacity="0";
+      inner.style.opacity="0";
+      box.style.backgroundImage='url("'+src+'")';
+    };
+    const start=async()=>{
+      const outer=new Image(), artImage=new Image();
+      outer.src=src;
+      artImage.src="/particles/"+name+"-inside.png";
+      Promise.all([outer.decode(),artImage.decode()]).then(()=>{
+        if(disposed || failed)return;
+        interior(inner,outer,artImage,index);
+        prepared=true;
+        reveal();
+      }).catch(()=>{ /* The particle layer remains interactive. */ });
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.ResizeObserver){
+        fallback();return;
+      }
+      try {
+        const {mountGatherCloud}=await import("./workWave");
+        if(disposed)return;
+        engine=mountGatherCloud(canvas,{
           src,index,alignToImage:true,autoMotion:true,clickBurst:false,
-          maxPoints:320000,mobilePoints:145000,pointSize:1.18,maxDpr:1.5,
+          maxPoints:320000,mobilePoints:165000,pointSize:2.15,maxDpr:1.65,
           hoverRadius:112,scatterStrength:76,gatherDuration:1.25,drift:.014,
-          onGathered:reveal,onError:fallback
+          onGathered:()=>{gathered=true;reveal()},onError:fallback
         });
-      }).catch(fallback);
-    });
-    observer.observe(canvas);
-    return () => { disposed=true; observer.disconnect(); controller?.dispose(); };
-  },[index,src]);
-  if (!src) return null;
-  return <div aria-hidden="true" style={{
-    position:"absolute",top:0,right:0,width:"100%",aspectRatio:"10 / 7",
-    pointerEvents:"none",zIndex:0,
-    maskImage:"linear-gradient(black 60%,transparent 100%)"
-  }}>
-    <div ref={image} style={{
-      position:"absolute",inset:0,backgroundImage:"url("+src+")",backgroundSize:"100% 100%",
-      opacity:0,transform:"translateY(12px)",transition:"opacity 700ms ease, transform 700ms ease-out"
-    }} />
-    <noscript><div style={{position:"absolute",inset:0,backgroundImage:"url("+src+")",backgroundSize:"100% 100%"}} /></noscript>
-    <canvas ref={ref} style={{position:"relative",display:"block",width:"100%",height:"100%",opacity:.78}} />
+      }catch{fallback()}
+    };
+    let io:IntersectionObserver|undefined;
+    if(typeof IntersectionObserver==="undefined")fallback();
+    else {
+      io=new IntersectionObserver(entries=>{
+        if(!entries.some(e=>e.isIntersecting))return;
+        io?.disconnect();void start();
+      });
+      io.observe(box);
+    }
+    return ()=>{disposed=true;io?.disconnect();engine?.dispose()};
+  },[index,src,name]);
+  if(!name)return null;
+  return <div aria-hidden="true" style={{position:"absolute",top:"clamp(12px, 1.2vw, 24px)",
+    right:"1.5%",width:"97%",aspectRatio:"10 / 7",pointerEvents:"none",zIndex:0,
+    backgroundSize:"100% 100%",maskImage:"linear-gradient(black 62%,transparent 98%)"}}>
+    <canvas ref={detail} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:0,transform:"translateY(12px)",transition:"opacity 700ms ease, transform 700ms ease-out"}} />
+    <canvas ref={particles} style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:1}} />
   </div>;
 }

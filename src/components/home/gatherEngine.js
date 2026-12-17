@@ -66,7 +66,7 @@ function fromImage(img, depthMap, limit) {
         for (let x = 0; x < columns; x++) {
             const i = y * columns + x, p = i * 4;
             const blue = rgb[p + 2];
-            const ink = clamp((blue - 25) / 60, 0, 1);
+            const ink = clamp((blue - 16) / 52, 0, 1);
             const a = rgb[p + 3] * foreground[p + 3] / 65025 * ink * ink * (3 - 2 * ink);
             if (a < 0.025)
                 continue;
@@ -114,6 +114,7 @@ void main(){
   float perspective=1./max(.55,1.-p.z*.17);
   // At rest the particles share the reference image's exact UV projection.
   vec2 ndc=p.xy*uFit*mix(perspective,1.,gather);
+  ndc.y += 1. - uFit.y;
   vec2 along=normalize(vec2(1.,.55));
   vec2 across=vec2(-along.y,along.x);
   vec2 projected=ndc*uViewport*.5;
@@ -212,15 +213,15 @@ export function mountGatherCloud(canvas, host) {
         if (dead || !gl)
             return;
         const rect = canvas.getBoundingClientRect();
-        width = Math.max(1, rect.width);
-        height = Math.max(1, rect.height);
+        width = Math.max(1, canvas.clientWidth || rect.width);
+        height = Math.max(1, canvas.clientHeight || rect.height);
         dpr = Math.min(window.devicePixelRatio || 1, maxDpr, width < breakpoint ? 1.5 : maxDpr);
         const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
         if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w;
             canvas.height = h;
         }
-        gl.viewport(0, 0, w, h);
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
         if (ready) {
             const wanted = width < breakpoint ? mobileLimit : limit;
             if (wanted !== chosenLimit)
@@ -393,7 +394,7 @@ export function mountGatherCloud(canvas, host) {
             report(e);
         } });
         ro.observe(canvas);
-        io = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; if (visible)
+        io = new IntersectionObserver(entries => { visible = entries[entries.length-1]?.isIntersecting ?? true; if (visible)
             wake();
         else
             stop(); });
@@ -410,10 +411,11 @@ export function mountGatherCloud(canvas, host) {
         void (async () => {
             try {
                 sourceImage = await loadImage("/particles/exrna-gather.webp", abort.signal);
-                depthImage = await loadImage("/particles/exrna-depth.png", abort.signal);
+                depthImage = await loadImage("/particles/exrna-depth.png", abort.signal).catch(() => null);
                 if (dead) return;
                 if (dead)
                     return;
+                resize();
                 ready = true;
                 rebuild(width < breakpoint ? mobileLimit : limit);
                 elapsed = media.matches ? duration : 0;
@@ -429,3 +431,5 @@ export function mountGatherCloud(canvas, host) {
     }
     return controller;
 }
+
+/* exRNA interior v1 */
