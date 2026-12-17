@@ -63,7 +63,7 @@ export default function WorkWave({index}:{index:number}){
         engine=mountGatherCloud(canvas,{
           src,index,alignToImage:true,autoMotion:true,clickBurst:false,
           maxPoints:320000,mobilePoints:165000,pointSize:2.15,maxDpr:1.65,
-          hoverRadius:112,scatterStrength:76,gatherDuration:1.25,drift:.014,
+          hoverRadius:112,scatterStrength:76,gatherDuration:1.25,drift: /* RNA half wave */ (index === 0 ? 0.5 : 1) * .014,
           onGathered:()=>{gathered=true;reveal()},onError:fallback
         });
       }catch{fallback()}

@@ -181,6 +181,49 @@ export function mountGatherCloud(canvas, host) {
     }
 
     const abort = new AbortController();
+    // exRNA inner helix: a small moving crop behind the original particles.
+    const lens = document.createElement("canvas");
+    lens.setAttribute("aria-hidden","true");
+    Object.assign(lens.style,{position:"absolute",left:"0",top:"0",pointerEvents:"none",
+        opacity:"0",maskImage:"radial-gradient(circle closest-side,#000 40%,transparent 100%)",
+        WebkitMaskImage:"radial-gradient(circle closest-side,#000 40%,transparent 100%)"});
+    const context=lens.getContext("2d");
+    let detail=null,requested=false,previous="";
+    function showInterior(fx,fy,reduced) {
+        if (!context || reduced || elapsed < duration) {
+            lens.style.opacity="0";
+            return;
+        }
+        if (!requested) {
+            requested=true;
+            loadImage("/particles/hero-inside.png",abort.signal).then(img=>{
+                if(dead || !canvas.parentElement)return;
+                detail=img;
+                canvas.parentElement.insertBefore(lens,canvas);
+                wake();
+            }).catch(()=>{ /* Original hero remains available. */ });
+        }
+        if(!detail || pointer.hover<.005){
+            lens.style.opacity="0";
+            return;
+        }
+        const x=(pointer.x+1)*width/2, y=(1-pointer.y)*height/2;
+        const r=Math.min(radius,Math.max(42,width*.17))*.94;
+        const size=Math.ceil(r*2),px=Math.ceil(size*dpr);
+        const left=x-size/2,top=y-size/2;
+        lens.style.opacity=String(Math.min(1,pointer.hover));
+        const key=[Math.round(x*dpr),Math.round(y*dpr),width,height,px].join("/");
+        if(key===previous)return;
+        previous=key;
+        if(lens.width!==px || lens.height!==px){lens.width=px;lens.height=px;}
+        lens.style.width=lens.style.height=size+"px";
+        lens.style.transform="translate3d("+left+"px,"+top+"px,0)";
+        context.setTransform(px/size,0,0,px/size,0,0);
+        context.clearRect(0,0,size,size);
+        const offsetY=0;
+        context.drawImage(detail,(width-width*fx)/2-left,offsetY-top,width*fx,height*fy);
+    }
+
     let dead = false, frame = 0, elapsed = 0, last = 0, ready = false, visible = true;
     const limit = Math.round(clamp(finite(options.maxPoints, 262144), 2000, 1000000));
     const mobileLimit = Math.round(clamp(finite(options.mobilePoints, 90000), 1000, limit));
@@ -262,6 +305,7 @@ export function mountGatherCloud(canvas, host) {
         const fitX = options.alignToImage ? 1 : (contain ? Math.min(1, cloud.aspect / vAspect) : Math.max(1, cloud.aspect / vAspect)) * scale;
         const fitY = options.alignToImage ? 1 : (contain ? Math.min(1, vAspect / cloud.aspect) : Math.max(1, vAspect / cloud.aspect)) * scale;
         const spacing = width * fitX / cloud.columns;
+        showInterior(fitX,fitY,reduced);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(program);
         gl.bindVertexArray(vao);
@@ -327,6 +371,7 @@ export function mountGatherCloud(canvas, host) {
             return;
         dead = true;
         abort.abort();
+        lens.remove(); detail=null;
         stop();
         ro?.disconnect();
         io?.disconnect();

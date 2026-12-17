@@ -170,6 +170,50 @@ export function mountNeuralCloud(canvas, image, onGather, onError) {
     let shown = false;
 
     const abort = new AbortController();
+    // exRNA Science interior. Share the particle pointer and its animation clock.
+    const lens=document.createElement("canvas");
+    lens.setAttribute("aria-hidden","true");
+    const feather="radial-gradient(circle closest-side, #000 42%, transparent 100%)";
+    Object.assign(lens.style,{position:"absolute",top:"0",left:"0",pointerEvents:"none",
+        opacity:"0", maskImage:feather, WebkitMaskImage:feather});
+    const layer=lens.getContext("2d");
+    const inside=new Image();
+    let requested=false, available=false, lastCrop="";
+    function revealInside(reduced) {
+        if(!layer || reduced || !shown){
+            lens.style.opacity="0";
+            return;
+        }
+        if(!requested){
+            requested=true;
+            inside.onload=()=>{
+                if(dead || !canvas.parentElement)return;
+                canvas.parentElement.insertBefore(lens,canvas);
+                available=true;
+                wake();
+            };
+            inside.src="/particles/science-cns-inside.png";
+        }
+        if(!available || pointer.hover<.005){
+            lens.style.opacity="0";
+            return;
+        }
+        const size=Math.ceil(1.88*Math.min(radius,Math.max(42,width*.17)));
+        const pixels=Math.ceil(size*dpr);
+        const left=(pointer.x+1)*width/2-size/2;
+        const top=(1-pointer.y)*height/2-size/2;
+        lens.style.opacity=String(Math.min(1,pointer.hover));
+        const key=[Math.round(left*dpr),Math.round(top*dpr),width,height,pixels].join("/");
+        if(lastCrop===key)return;
+        lastCrop=key;
+        if(lens.width!==pixels || lens.height!==pixels)lens.width=lens.height=pixels;
+        lens.style.width=lens.style.height=size+"px";
+        lens.style.transform="translate3d("+left+"px,"+top+"px,0)";
+        layer.setTransform(pixels/size,0,0,pixels/size,0,0);
+        layer.clearRect(0,0,size,size);
+        layer.drawImage(inside,-left,-top,width,height);
+    }
+
     let dead = false, frame = 0, elapsed = 0, last = 0, ready = false, visible = false;
     const limit = Math.round(clamp(finite(options.maxPoints, 262144), 2000, 1000000));
     const mobileLimit = Math.round(clamp(finite(options.mobilePoints, 90000), 1000, limit));
@@ -251,6 +295,7 @@ export function mountNeuralCloud(canvas, image, onGather, onError) {
         const fitX = options.alignToImage ? 1 : (contain ? Math.min(1, cloud.aspect / vAspect) : Math.max(1, cloud.aspect / vAspect)) * scale;
         const fitY = options.alignToImage ? 1 : (contain ? Math.min(1, vAspect / cloud.aspect) : Math.max(1, vAspect / cloud.aspect)) * scale;
         const spacing = width * fitX / cloud.columns;
+        revealInside(reduced);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(program);
         gl.bindVertexArray(vao);
@@ -319,6 +364,7 @@ export function mountNeuralCloud(canvas, image, onGather, onError) {
             return;
         dead = true;
         abort.abort();
+        inside.onload=null; lens.remove();
         stop();
         ro?.disconnect();
         io?.disconnect();
