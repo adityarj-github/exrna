@@ -7,6 +7,9 @@
     "nodejs_compat",
     "global_fetch_strictly_public"
   ],
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -22,8 +25,8 @@
   },
   "kv_namespaces": [
     {
-      "binding": "RESEARCHERS",
-      "id": "00000000000000000000000000000000"
+      // No id: Wrangler creates the namespace on first deploy and reuses it afterwards.
+      "binding": "RESEARCHERS"
     }
   ],
   "ratelimits": [

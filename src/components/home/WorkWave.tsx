@@ -66,7 +66,7 @@ export default function WorkWave({index}:{index:number}){
         fallback();return;
       }
       try {
-        const {mountGatherCloud}=await import("./workWave");
+        const {mountGatherCloud}=await import("./workWaveEngine");
         if(disposed)return;
         engine=mountGatherCloud(canvas,{
           src,index,alignToImage:true,autoMotion:true,clickBurst:false,
