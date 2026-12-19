@@ -120,3 +120,11 @@
   .section .row { gap: clamp(.85rem, 1.25vw, 1.5rem); align-items: flex-start; }
   .section .copy p { min-height: 3em; }
 }
+
+/* exRNA directory */
+.viewMore{display:inline-flex;align-items:center;gap:1rem;margin-top:2rem;padding:.9rem 1.45rem;border-radius:3rem;color:white;background:var(--primary-bg,#103447);font-weight:600;text-decoration:none}
+.viewMore:hover{filter:brightness(1.18)}
+.copy h3{overflow-wrap:anywhere}
+.biography ul{list-style:disc}
+.biography ol{list-style:decimal}
+@media(min-width:720px) and (max-width:1023px){.section .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}

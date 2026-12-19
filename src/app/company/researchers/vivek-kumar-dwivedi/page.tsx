@@ -1,6 +1,3 @@
-import { ResearchProfile } from "@/components/researchers/Researchers";
-
-export const metadata = { title: "Dr. Vivek Kumar Dwivedi | exRNA Therapeutics" };
-export default function ProfilePage() {
-  return <ResearchProfile slug="vivek-kumar-dwivedi" />;
-}
+import { ResearchProfile, profileTitle } from "@/components/researchers/Researchers";
+export function generateMetadata(){return profileTitle("vivek-kumar-dwivedi")}
+export default function ProfilePage(){return <ResearchProfile slug="vivek-kumar-dwivedi"/>}

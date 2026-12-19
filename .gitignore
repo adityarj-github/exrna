@@ -64,3 +64,6 @@ npm-debug.log*
 /.header-tabs-*/
 /exrna_gitignore.py
 # END exRNA Cloudflare
+.wrangler/
+.open-next/
+file.py
