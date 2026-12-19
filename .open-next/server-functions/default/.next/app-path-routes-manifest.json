@@ -1,9 +1,13 @@
 {
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
+  "/admin/page": "/admin",
+  "/api/admin/researchers/route": "/api/admin/researchers",
+  "/api/portraits/[id]/route": "/api/portraits/[id]",
   "/capabilities/page": "/capabilities",
   "/careers/page": "/careers",
   "/company/page": "/company",
+  "/company/researchers/[slug]/page": "/company/researchers/[slug]",
   "/company/researchers/md-zeyaullah/page": "/company/researchers/md-zeyaullah",
   "/company/researchers/rohit-kumar/page": "/company/researchers/rohit-kumar",
   "/company/researchers/vivek-kumar-dwivedi/page": "/company/researchers/vivek-kumar-dwivedi",
@@ -12,6 +16,7 @@
   "/favicon.ico/route": "/favicon.ico",
   "/page": "/",
   "/privacy/page": "/privacy",
+  "/researchers/page": "/researchers",
   "/science/page": "/science",
   "/terms/page": "/terms"
 }

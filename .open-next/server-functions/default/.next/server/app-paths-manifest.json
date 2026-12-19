@@ -1,9 +1,13 @@
 {
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/researchers/route": "app/api/admin/researchers/route.js",
+  "/api/portraits/[id]/route": "app/api/portraits/[id]/route.js",
   "/capabilities/page": "app/capabilities/page.js",
   "/careers/page": "app/careers/page.js",
   "/company/page": "app/company/page.js",
+  "/company/researchers/[slug]/page": "app/company/researchers/[slug]/page.js",
   "/company/researchers/md-zeyaullah/page": "app/company/researchers/md-zeyaullah/page.js",
   "/company/researchers/rohit-kumar/page": "app/company/researchers/rohit-kumar/page.js",
   "/company/researchers/vivek-kumar-dwivedi/page": "app/company/researchers/vivek-kumar-dwivedi/page.js",
@@ -12,6 +16,7 @@
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/page": "app/page.js",
   "/privacy/page": "app/privacy/page.js",
+  "/researchers/page": "app/researchers/page.js",
   "/science/page": "app/science/page.js",
   "/terms/page": "app/terms/page.js"
 }

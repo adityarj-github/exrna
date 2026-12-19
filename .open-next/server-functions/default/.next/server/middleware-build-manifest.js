@@ -7,14 +7,14 @@ globalThis.__BUILD_MANIFEST = {
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/HWUemXrlSzUE-IhDjkxXR/_buildManifest.js",
-    "static/HWUemXrlSzUE-IhDjkxXR/_ssgManifest.js",
-    "static/HWUemXrlSzUE-IhDjkxXR/_clientMiddlewareManifest.js"
+    "static/r-RCLdTwgG0v3_JScrxel/_buildManifest.js",
+    "static/r-RCLdTwgG0v3_JScrxel/_ssgManifest.js",
+    "static/r-RCLdTwgG0v3_JScrxel/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
-    "static/chunks/1oyrxi90x4jw8.js",
-    "static/chunks/2mq-pu4_mzyzw.js",
-    "static/chunks/2kditb2q_1a8m.js",
+    "static/chunks/0d5-zwjgwmyyy.js",
+    "static/chunks/103y82gsv5_4_.js",
+    "static/chunks/2xroc19hs7aqp.js",
     "static/chunks/1gyf99v0xm-hn.js",
     "static/chunks/turbopack-2lihmh2pdnr2x.js"
   ],
@@ -22,9 +22,9 @@ globalThis.__BUILD_MANIFEST = {
   "pagesChunkGroupBootstrapParams": {
     "/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -33,9 +33,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/_not-found/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -44,9 +44,20 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/_global-error/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
+        "static/chunks/1gyf99v0xm-hn.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/admin/page": {
+      "otherChunks": [
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -55,9 +66,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/capabilities/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -66,9 +77,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/careers/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -77,9 +88,20 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/company/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
+        "static/chunks/1gyf99v0xm-hn.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/company/researchers/[slug]/page": {
+      "otherChunks": [
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -88,9 +110,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/company/researchers/md-zeyaullah/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -99,9 +121,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/company/researchers/rohit-kumar/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -110,9 +132,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/company/researchers/vivek-kumar-dwivedi/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -121,9 +143,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/contact/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -132,9 +154,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/disclaimer/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -143,9 +165,20 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/privacy/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
+        "static/chunks/1gyf99v0xm-hn.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/researchers/page": {
+      "otherChunks": [
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -154,9 +187,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/science/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [
@@ -165,9 +198,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/terms/page": {
       "otherChunks": [
-        "static/chunks/1oyrxi90x4jw8.js",
-        "static/chunks/2mq-pu4_mzyzw.js",
-        "static/chunks/2kditb2q_1a8m.js",
+        "static/chunks/0d5-zwjgwmyyy.js",
+        "static/chunks/103y82gsv5_4_.js",
+        "static/chunks/2xroc19hs7aqp.js",
         "static/chunks/1gyf99v0xm-hn.js"
       ],
       "runtimeModuleIds": [

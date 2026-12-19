@@ -5,6 +5,11 @@
       "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
       "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
     ],
+    "[project]/src/app/admin/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
     "[project]/src/app/capabilities/page": [
       "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
       "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
@@ -16,6 +21,11 @@
       "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
     ],
     "[project]/src/app/company/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/company/researchers/[slug]/page": [
       "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
       "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
       "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
@@ -51,6 +61,11 @@
       "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
     ],
     "[project]/src/app/privacy/page": [
+      "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
+      "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
+      "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"
+    ],
+    "[project]/src/app/researchers/page": [
       "static/media/Switzer_Regular.p.2-8jtw7dj7qzq.woff2",
       "static/media/Switzer_Semibold.p.394xklrezc08f.woff2",
       "static/media/Involve_SemiBold.p.3klwa1xwbwiwm.woff2"

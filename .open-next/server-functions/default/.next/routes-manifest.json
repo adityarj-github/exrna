@@ -75,7 +75,24 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/api/portraits/[id]",
+      "regex": "^/api/portraits/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/portraits/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/company/researchers/[slug]",
+      "regex": "^/company/researchers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/company/researchers/(?<nxtPslug>[^/]+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -94,6 +111,18 @@
       "regex": "^/_not\\-found(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/api/admin/researchers",
+      "regex": "^/api/admin/researchers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/researchers(?:/)?$"
     },
     {
       "page": "/capabilities",
@@ -154,6 +183,12 @@
       "regex": "^/privacy(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/researchers",
+      "regex": "^/researchers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/researchers(?:/)?$"
     },
     {
       "page": "/science",
