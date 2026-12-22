@@ -16,8 +16,16 @@ export async function POST(req:NextRequest){
   try{
     const cf=await bindings();
     const [mode,key,digest]=(cf.EXRNA_ADMIN||"").split(".");
-    if(!["local","live"].includes(mode)||(!local&&mode==="local")||key?.length!==64||digest?.length!==64||!cf.EXRNA_LOGIN)
+    if(!["local","live"].includes(mode)||(!local&&mode==="local")||key?.length!==64||digest?.length!==64||!cf.EXRNA_LOGIN){
+      const failures:string[]=[];
+      if(!cf.EXRNA_ADMIN) failures.push("ADMIN_MISSING");
+      else if(!local&&mode==="local") failures.push("ADMIN_LOCAL_ON_PRODUCTION");
+      else if(!["local","live"].includes(mode)||key?.length!==64||digest?.length!==64)
+        failures.push("ADMIN_BAD_FORMAT");
+      if(!cf.EXRNA_LOGIN) failures.push("LOGIN_LIMITER_MISSING");
+      console.error("EXRNA_CONFIG_FAILURE", failures.join(","));
       return reply({error:"Admin secrets or rate limiter missing. Check Worker setup."},503);
+    }
     const options={httpOnly:true,secure:!local||url.protocol==="https:",sameSite:"strict" as const,path:"/api/admin"};
     const [exp="",nonce="",sig=""]=(req.cookies.get(cookie)?.value||"").split(".");
     const authed=Number(exp)>Date.now()&&same(mac(key,"session:"+exp+":"+nonce),sig);
