@@ -193,3 +193,37 @@ body:has(.main)>header,body:has(.main)>footer{display:none}
 @media (forced-colors: active) {
   .main select[aria-label="Filter profiles"] { appearance: auto; background-image: none; }
 }
+
+/* exRNA sidebar colours v1 */
+.main .sidebar {
+  background: #091e30;
+  color: #fff;
+}
+.main .sidebar small,
+.main .sidebar .brand span {
+  color: #fff;
+}
+.main .sidebar .brand img {
+  filter: brightness(0) invert(1);
+}
+.main .sidebar .account {
+  border-color: #fff;
+}
+.main .sidebar a,
+.main .sidebar button {
+  background: #091e30;
+  color: #fff;
+  filter: none;
+}
+.main .sidebar button[aria-current],
+.main .sidebar button:hover,
+.main .sidebar a:not(.brand):hover {
+  background: #fff;
+  color: #091e30;
+  filter: none;
+}
+.main .sidebar a:focus-visible,
+.main .sidebar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
