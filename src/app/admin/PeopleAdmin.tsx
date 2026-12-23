@@ -183,7 +183,7 @@ export default function PeopleAdmin(){
   return <main className={s.main}>
     <div className={s.shell}>
       <aside className={s.sidebar}>
-        <a className={s.brand} href="/">ex<span>RNA</span></a>
+        <a className={s.brand} href="/"><Image src="/brand/exrna-admin-logo.webp" alt="exRNA Therapeutics" width={400} height={200} unoptimized /></a>
         <small>Research administration</small>
         <nav aria-label="Administration">{(Object.keys(paths) as Tab[]).map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>go(t)}><Icon name={t}/>{t}</button>)}</nav>
         <a target="_blank" rel="noreferrer" href="/researchers">Public directory ↗</a>

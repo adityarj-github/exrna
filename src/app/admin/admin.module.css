@@ -86,3 +86,33 @@ body:has(.main)>header,body:has(.main)>footer{display:none}
 .overview .line button{font-size:.85rem;padding:.5rem .8rem}
 .overview .grow{flex-basis:40%}
 @media(min-width:1250px){.overview{grid-template-columns:1fr 1fr}}
+
+
+/* exRNA admin surfaces v1 */
+.main, .main .login {
+  background: #fff;
+}
+.main .panel, .main .list, .main .preview, .main .modal,
+.main .stats button, .main .stats button:last-child {
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.main .stats button:hover {
+  background: #f0f3f4;
+}
+.main input:not([type=checkbox]), .main textarea, .main select, .main .editor {
+  background: #fff;
+}
+.sidebar .brand img {
+  display: block;
+  width: 128px;
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 900px) {
+  .sidebar .brand img { width: 84px; }
+}
+@media (max-width: 380px) {
+  .sidebar .brand img { width: 68px; }
+}
