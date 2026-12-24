@@ -25,7 +25,7 @@ export function About() {
           ))}
         </dl>
         <a className={styles.companyLink} href={companyData.aboutHref}>
-          Know more <span aria-hidden="true">→</span>
+          Know more <span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="1em" height="1em" style={{display:"inline-block",verticalAlign:"-0.13em",flexShrink:0,pointerEvents:"none"}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
         </a>
       </div>
     </section>

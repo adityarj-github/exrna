@@ -37,7 +37,7 @@ export function WhereWeWork() {
           <p className={styles.headerDescription}>{whereWeWorkData.description}</p>
           <Link href={whereWeWorkData.cta.href} className={styles.readMoreLink}>
             <span>{whereWeWorkData.cta.label}</span>
-            <span aria-hidden="true" className={styles.readMoreArrow}>→</span>
+            <span aria-hidden="true" className={styles.readMoreArrow}><svg aria-hidden="true" focusable="false" width="1em" height="1em" style={{display:"inline-block",verticalAlign:"-0.13em",flexShrink:0,pointerEvents:"none"}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
           </Link>
         </div>
       </div>
@@ -71,7 +71,7 @@ export function WhereWeWork() {
                     <p className={styles.cardDescription}>{card.description}</p>
                     <Link href={whereWeWorkData.cta.href} className={styles.cardReadMore}>
                       <span>{whereWeWorkData.cta.label}</span>
-                      <span aria-hidden="true" className={styles.readMoreArrow}>→</span>
+                      <span aria-hidden="true" className={styles.readMoreArrow}><svg aria-hidden="true" focusable="false" width="1em" height="1em" style={{display:"inline-block",verticalAlign:"-0.13em",flexShrink:0,pointerEvents:"none"}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
                     </Link>
                   </div>
                 </div>
